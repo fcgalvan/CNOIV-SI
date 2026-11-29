@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Índice - Portafolio | CNO IV – Seguridad Informática</title>
     <script src="https://cdn.tailwindcss.com"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
     <style>
         body { 
             font-family: 'Plus Jakarta Sans', sans-serif; 
@@ -28,6 +28,16 @@
             border-color: #3b82f6;
             transform: translateY(-2px);
             box-shadow: 0 15px 30px -10px rgba(59, 130, 246, 0.1);
+        }
+        .filter-btn.active {
+            background-color: #2563eb;
+            color: #ffffff;
+            border-color: #2563eb;
+            box-shadow: 0 4px 12px -2px rgba(37, 99, 235, 0.35);
+        }
+        .view-btn.active {
+            background-color: #111827;
+            color: #ffffff;
         }
     </style>
 </head>
@@ -86,7 +96,7 @@
                     Índice General del Portafolio
                 </h1>
                 <p class="text-gray-600 text-sm md:text-base font-light leading-relaxed">
-                    Directorio de las actividades y proyectos evaluables correspondientes al curso de Seguridad Informática (Otoño 2026). Todos los enlaces se abren en una nueva pestaña.
+                    Directorio interactivo de las actividades y proyectos evaluables correspondientes al curso de Seguridad Informática (Otoño 2026). Filtra por tema, busca por palabra clave o alterna entre tabla y tarjetas.
                 </p>
             </div>
 
@@ -94,21 +104,79 @@
                 <span class="text-xs font-bold uppercase tracking-wider text-gray-400">Alumna</span>
                 <p class="font-bold text-gray-900 text-sm mt-1">Fabiola Calvillo Galván</p>
                 <p class="text-xs text-blue-600 font-semibold mt-0.5">Matrícula: 182455</p>
+                <div class="mt-4 pt-4 border-t border-gray-100">
+                    <span id="totalBadge" class="inline-flex items-center gap-1.5 text-xs font-semibold text-blue-700 bg-blue-50 px-3 py-1 rounded-full">
+                        17 Entregas disponibles
+                    </span>
+                </div>
             </div>
         </div>
     </header>
 
-    <!-- CONTENIDO PRINCIPAL: ÍNDICE DE 18 ACTIVIDADES -->
-    <main class="container mx-auto px-6 pb-20 max-w-6xl space-y-8">
+    <!-- CONTENIDO PRINCIPAL -->
+    <main class="container mx-auto px-6 pb-20 max-w-6xl space-y-6">
 
-        <!-- TABLA / LISTA DE ACTIVIDADES -->
-        <section class="content-card p-6 md:p-10 shadow-sm space-y-6">
-            <div class="flex flex-col sm:flex-row sm:items-center justify-between border-b border-gray-200 pb-4 gap-2">
-                <h2 class="text-xl font-extrabold text-gray-900 tracking-tight">Actividades y Proyectos </h2>
-               
+        <!-- BARRA DE CONTROL INTERACTIVA -->
+        <section class="content-card p-5 md:p-6 shadow-sm space-y-4">
+            <div class="flex flex-col md:flex-row gap-3 items-stretch md:items-center justify-between">
+                <!-- Buscador -->
+                <div class="relative flex-1">
+                    <svg class="w-4 h-4 text-gray-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 103.5 10.5a7.5 7.5 0 0013.15 6.15z"></path>
+                    </svg>
+                    <input 
+                        id="searchInput" 
+                        type="text" 
+                        placeholder="Buscar por clave (Act.15, PR01), tema, herramienta o palabra..." 
+                        class="w-full pl-10 pr-4 py-2.5 text-sm bg-gray-50 border border-gray-200 rounded-xl focus:outline-none focus:bg-white focus:border-blue-500 transition"
+                    >
+                </div>
+
+                <!-- Selector de Vista + Limpiar -->
+                <div class="flex items-center gap-2 justify-end">
+                    <button id="resetBtn" class="px-3.5 py-2.5 text-xs font-bold text-gray-600 hover:text-gray-900 bg-gray-100 hover:bg-gray-200 rounded-xl transition">
+                        Limpiar
+                    </button>
+                    <div class="inline-flex rounded-xl bg-gray-100 p-1 border border-gray-200">
+                        <button id="tableViewBtn" class="view-btn active px-3 py-1.5 rounded-lg text-xs font-bold transition" title="Vista de tabla">
+                            ☰ Tabla
+                        </button>
+                        <button id="gridViewBtn" class="view-btn px-3 py-1.5 rounded-lg text-xs font-bold text-gray-600 hover:text-gray-900 transition" title="Vista de tarjetas">
+                            ⊞ Tarjetas
+                        </button>
+                    </div>
+                </div>
             </div>
 
-            <div class="overflow-x-auto">
+            <!-- Filtros por categoría -->
+            <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
+                <div id="filterGroup" class="flex flex-wrap gap-2">
+                    <button data-filter="all" class="filter-btn active px-3.5 py-1.5 text-xs font-bold rounded-full border border-gray-200 bg-white text-gray-700 hover:border-blue-400 transition">
+                        Todos
+                    </button>
+                    <button data-filter="general" class="filter-btn px-3.5 py-1.5 text-xs font-bold rounded-full border border-gray-200 bg-white text-gray-700 hover:border-blue-400 transition">
+                        Análisis y Phishing
+                    </button>
+                    <button data-filter="traversal" class="filter-btn px-3.5 py-1.5 text-xs font-bold rounded-full border border-gray-200 bg-white text-gray-700 hover:border-blue-400 transition">
+                        Path Traversal (HoF)
+                    </button>
+                    <button data-filter="forense" class="filter-btn px-3.5 py-1.5 text-xs font-bold rounded-full border border-gray-200 bg-white text-gray-700 hover:border-blue-400 transition">
+                        Pentesting y Forense
+                    </button>
+                    <button data-filter="proyectos" class="filter-btn px-3.5 py-1.5 text-xs font-bold rounded-full border border-gray-200 bg-white text-gray-700 hover:border-blue-400 transition">
+                        Proyectos (PR)
+                    </button>
+                </div>
+                <span id="resultsCount" class="text-xs font-semibold text-gray-500">
+                    Mostrando 17 de 17
+                </span>
+            </div>
+        </section>
+
+        <!-- CONTENEDOR DINÁMICO -->
+        <section class="content-card p-6 md:p-8 shadow-sm">
+            <!-- VISTA TABLA -->
+            <div id="tableContainer" class="overflow-x-auto">
                 <table class="w-full text-left border-collapse text-sm">
                     <thead>
                         <tr class="bg-gray-50 border-b text-xs uppercase tracking-wider text-gray-500">
@@ -119,213 +187,17 @@
                             <th class="p-3.5 font-bold w-36 text-center">PDF</th>
                         </tr>
                     </thead>
-                    <tbody class="divide-y divide-gray-100 text-gray-700">
-                        <!-- 1 -->
-                        <tr class="hover:bg-blue-50/40 transition">
-                            <td class="p-3.5 font-semibold text-gray-400">1</td>
-                            <td class="p-3.5 font-bold text-blue-700 whitespace-nowrap">Act.01</td>
-                            <td class="p-3.5">Análisis en grupo de un ciberataque real y su impacto empresarial.</td>
-                            <td class="p-3.5 text-center">
-                                <a href="Act01.html" target="_blank" rel="noopener noreferrer" class="inline-block px-3.5 py-1.5 bg-gray-900 hover:bg-blue-600 text-white text-xs font-bold rounded-lg transition">Act01.html</a>
-                            </td>
-                            <td class="p-3.5 text-center">
-                                <a href="CalvilloGalvanFabiola_ACT01.pdf" target="_blank" rel="noopener noreferrer" class="inline-block px-3 py-1.5 bg-blue-50 hover:bg-blue-100 text-blue-700 text-xs font-bold rounded-lg transition">Descargar PDF</a>
-                            </td>
-                        </tr>
-                        <!-- 2 -->
-                        <tr class="hover:bg-blue-50/40 transition">
-                            <td class="p-3.5 font-semibold text-gray-400">2</td>
-                            <td class="p-3.5 font-bold text-blue-700 whitespace-nowrap">Act.03</td>
-                            <td class="p-3.5">No presiones Esc... todavía.</td>
-                            <td class="p-3.5 text-center">
-                                <a href="UPSLPware.html" target="_blank" rel="noopener noreferrer" class="inline-block px-3.5 py-1.5 bg-gray-900 hover:bg-blue-600 text-white text-xs font-bold rounded-lg transition">UPSLPware.html</a>
-                            </td>
-                            <td class="p-3.5 text-center">
-                                <a href="CalvilloGalvanFabiola_ACT03.pdf" target="_blank" rel="noopener noreferrer" class="inline-block px-3 py-1.5 bg-blue-50 hover:bg-blue-100 text-blue-700 text-xs font-bold rounded-lg transition">Descargar PDF</a>
-                            </td>
-                        </tr>
-                        <!-- 3 -->
-                        <tr class="hover:bg-blue-50/40 transition">
-                            <td class="p-3.5 font-semibold text-gray-400">3</td>
-                            <td class="p-3.5 font-bold text-blue-700 whitespace-nowrap">Act.04</td>
-                            <td class="p-3.5">Una página demasiado convincente.</td>
-                            <td class="p-3.5 text-center">
-                                <a href="Act04.html" target="_blank" rel="noopener noreferrer" class="inline-block px-3.5 py-1.5 bg-gray-900 hover:bg-blue-600 text-white text-xs font-bold rounded-lg transition">Act04.html</a>
-                            </td>
-                            <td class="p-3.5 text-center">
-                                <a href="CalvilloGalvanFabiola_ACT04.pdf" target="_blank" rel="noopener noreferrer" class="inline-block px-3 py-1.5 bg-blue-50 hover:bg-blue-100 text-blue-700 text-xs font-bold rounded-lg transition">Descargar PDF</a>
-                            </td>
-                        </tr>
-                        <!-- 4 -->
-                        <tr class="hover:bg-blue-50/40 transition">
-                            <td class="p-3.5 font-semibold text-gray-400">4</td>
-                            <td class="p-3.5 font-bold text-blue-700 whitespace-nowrap">Act.07</td>
-                            <td class="p-3.5">Road to hall of fame (Lab File Path traversal - simple case).</td>
-                            <td class="p-3.5 text-center">
-                                <a href="Act07.html" target="_blank" rel="noopener noreferrer" class="inline-block px-3.5 py-1.5 bg-gray-900 hover:bg-blue-600 text-white text-xs font-bold rounded-lg transition">Act07.html</a>
-                            </td>
-                            <td class="p-3.5 text-center">
-                                <a href="CalvilloGalvanFabiola_ACT07.pdf" target="_blank" rel="noopener noreferrer" class="inline-block px-3 py-1.5 bg-blue-50 hover:bg-blue-100 text-blue-700 text-xs font-bold rounded-lg transition">Descargar PDF</a>
-                            </td>
-                        </tr>
-                        <!-- 5 -->
-                        <tr class="hover:bg-blue-50/40 transition">
-                            <td class="p-3.5 font-semibold text-gray-400">5</td>
-                            <td class="p-3.5 font-bold text-blue-700 whitespace-nowrap">Act.08</td>
-                            <td class="p-3.5">Road to hall of fame (Lab File Path traversal - traversal sequences blocked with absolute path bypass).</td>
-                            <td class="p-3.5 text-center">
-                                <a href="Act08.html" target="_blank" rel="noopener noreferrer" class="inline-block px-3.5 py-1.5 bg-gray-900 hover:bg-blue-600 text-white text-xs font-bold rounded-lg transition">Act08.html</a>
-                            </td>
-                            <td class="p-3.5 text-center">
-                                <a href="CalvilloGalvanFabiola_ACT08.pdf" target="_blank" rel="noopener noreferrer" class="inline-block px-3 py-1.5 bg-blue-50 hover:bg-blue-100 text-blue-700 text-xs font-bold rounded-lg transition">Descargar PDF</a>
-                            </td>
-                        </tr>
-                        <!-- 6 -->
-                        <tr class="hover:bg-blue-50/40 transition">
-                            <td class="p-3.5 font-semibold text-gray-400">6</td>
-                            <td class="p-3.5 font-bold text-blue-700 whitespace-nowrap">Act.09</td>
-                            <td class="p-3.5">Road to hall of fame (Lab File Path traversal - traversal sequences stripped non-recursively).</td>
-                            <td class="p-3.5 text-center">
-                                <a href="Act09.html" target="_blank" rel="noopener noreferrer" class="inline-block px-3.5 py-1.5 bg-gray-900 hover:bg-blue-600 text-white text-xs font-bold rounded-lg transition">Act09.html</a>
-                            </td>
-                            <td class="p-3.5 text-center">
-                                <a href="CalvilloGalvanFabiola_ACT09.pdf" target="_blank" rel="noopener noreferrer" class="inline-block px-3 py-1.5 bg-blue-50 hover:bg-blue-100 text-blue-700 text-xs font-bold rounded-lg transition">Descargar PDF</a>
-                            </td>
-                        </tr>
-                        <!-- 7 -->
-                        <tr class="hover:bg-blue-50/40 transition">
-                            <td class="p-3.5 font-semibold text-gray-400">7</td>
-                            <td class="p-3.5 font-bold text-blue-700 whitespace-nowrap">Act.10</td>
-                            <td class="p-3.5">Road to hall of fame (Lab File Path traversal - traversal sequences stripped with superfluous url-decode).</td>
-                            <td class="p-3.5 text-center">
-                                <a href="Act10.html" target="_blank" rel="noopener noreferrer" class="inline-block px-3.5 py-1.5 bg-gray-900 hover:bg-blue-600 text-white text-xs font-bold rounded-lg transition">Act10.html</a>
-                            </td>
-                            <td class="p-3.5 text-center">
-                                <a href="CalvilloGalvanFabiola_ACT10.pdf" target="_blank" rel="noopener noreferrer" class="inline-block px-3 py-1.5 bg-blue-50 hover:bg-blue-100 text-blue-700 text-xs font-bold rounded-lg transition">Descargar PDF</a>
-                            </td>
-                        </tr>
-                        <!-- 8 -->
-                        <tr class="hover:bg-blue-50/40 transition">
-                            <td class="p-3.5 font-semibold text-gray-400">8</td>
-                            <td class="p-3.5 font-bold text-blue-700 whitespace-nowrap">Act.11</td>
-                            <td class="p-3.5">Road to hall of fame (Lab File Path traversal - validation of start of path).</td>
-                            <td class="p-3.5 text-center">
-                                <a href="Act11.html" target="_blank" rel="noopener noreferrer" class="inline-block px-3.5 py-1.5 bg-gray-900 hover:bg-blue-600 text-white text-xs font-bold rounded-lg transition">Act11.html</a>
-                            </td>
-                            <td class="p-3.5 text-center">
-                                <a href="CalvilloGalvanFabiola_ACT11.pdf" target="_blank" rel="noopener noreferrer" class="inline-block px-3 py-1.5 bg-blue-50 hover:bg-blue-100 text-blue-700 text-xs font-bold rounded-lg transition">Descargar PDF</a>
-                            </td>
-                        </tr>
-                        <!-- 9 -->
-                        <tr class="hover:bg-blue-50/40 transition">
-                            <td class="p-3.5 font-semibold text-gray-400">9</td>
-                            <td class="p-3.5 font-bold text-blue-700 whitespace-nowrap">Act.12</td>
-                            <td class="p-3.5">Road to hall of fame (Lab File Path traversal - validation of file extensión with null byte bypass).</td>
-                            <td class="p-3.5 text-center">
-                                <a href="Act12.html" target="_blank" rel="noopener noreferrer" class="inline-block px-3.5 py-1.5 bg-gray-900 hover:bg-blue-600 text-white text-xs font-bold rounded-lg transition">Act12.html</a>
-                            </td>
-                            <td class="p-3.5 text-center">
-                                <a href="CalvilloGalvanFabiola_ACT12.pdf" target="_blank" rel="noopener noreferrer" class="inline-block px-3 py-1.5 bg-blue-50 hover:bg-blue-100 text-blue-700 text-xs font-bold rounded-lg transition">Descargar PDF</a>
-                            </td>
-                        </tr>
-                        <!-- 10 -->
-                        <tr class="hover:bg-blue-50/40 transition">
-                            <td class="p-3.5 font-semibold text-gray-400">10</td>
-                            <td class="p-3.5 font-bold text-blue-700 whitespace-nowrap">Act.13</td>
-                            <td class="p-3.5">Red team report: pentesting My File Server 1.</td>
-                            <td class="p-3.5 text-center">
-                                <a href="Act13.html" target="_blank" rel="noopener noreferrer" class="inline-block px-3.5 py-1.5 bg-gray-900 hover:bg-blue-600 text-white text-xs font-bold rounded-lg transition">Act13.html</a>
-                            </td>
-                            <td class="p-3.5 text-center">
-                                <a href="CalvilloGalvanFabiola_ACT13.pdf" target="_blank" rel="noopener noreferrer" class="inline-block px-3 py-1.5 bg-blue-50 hover:bg-blue-100 text-blue-700 text-xs font-bold rounded-lg transition">Descargar PDF</a>
-                            </td>
-                        </tr>
-                        <!-- 11 -->
-                        <tr class="hover:bg-blue-50/40 transition">
-                            <td class="p-3.5 font-semibold text-gray-400">11</td>
-                            <td class="p-3.5 font-bold text-blue-700 whitespace-nowrap">Act.14</td>
-                            <td class="p-3.5">Práctica de Seguridad Informática – Actividad 14.</td>
-                            <td class="p-3.5 text-center">
-                                <a href="Act14.html" target="_blank" rel="noopener noreferrer" class="inline-block px-3.5 py-1.5 bg-gray-900 hover:bg-blue-600 text-white text-xs font-bold rounded-lg transition">Act14.html</a>
-                            </td>
-                            <td class="p-3.5 text-center">
-                                <a href="CalvilloGalvanFabiola_ACT14.pdf" target="_blank" rel="noopener noreferrer" class="inline-block px-3 py-1.5 bg-blue-50 hover:bg-blue-100 text-blue-700 text-xs font-bold rounded-lg transition">Descargar PDF</a>
-                            </td>
-                        </tr>
-                        <!-- 12 -->
-                        <tr class="hover:bg-blue-50/40 transition">
-                            <td class="p-3.5 font-semibold text-gray-400">12</td>
-                            <td class="p-3.5 font-bold text-blue-700 whitespace-nowrap">Act.15</td>
-                            <td class="p-3.5">La fotografía como testigo: extracción de metadatos GPS para geolocalización.</td>
-                            <td class="p-3.5 text-center">
-                                <a href="Act15.html" target="_blank" rel="noopener noreferrer" class="inline-block px-3.5 py-1.5 bg-gray-900 hover:bg-blue-600 text-white text-xs font-bold rounded-lg transition">Act15.html</a>
-                            </td>
-                            <td class="p-3.5 text-center">
-                                <a href="CalvilloGalvanFabiola_ACT15.pdf" target="_blank" rel="noopener noreferrer" class="inline-block px-3 py-1.5 bg-blue-50 hover:bg-blue-100 text-blue-700 text-xs font-bold rounded-lg transition">Descargar PDF</a>
-                            </td>
-                        </tr>
-                        <!-- 13 -->
-                        <tr class="hover:bg-blue-50/40 transition">
-                            <td class="p-3.5 font-semibold text-gray-400">13</td>
-                            <td class="p-3.5 font-bold text-blue-700 whitespace-nowrap">Act.16</td>
-                            <td class="p-3.5">La verdad en los bits: adquisición forense con FTK Imager.</td>
-                            <td class="p-3.5 text-center">
-                                <a href="Act16.html" target="_blank" rel="noopener noreferrer" class="inline-block px-3.5 py-1.5 bg-gray-900 hover:bg-blue-600 text-white text-xs font-bold rounded-lg transition">Act16.html</a>
-                            </td>
-                            <td class="p-3.5 text-center">
-                                <a href="CalvilloGalvanFabiola_ACT16.pdf" target="_blank" rel="noopener noreferrer" class="inline-block px-3 py-1.5 bg-blue-50 hover:bg-blue-100 text-blue-700 text-xs font-bold rounded-lg transition">Descargar PDF</a>
-                            </td>
-                        </tr>
-                        <!-- 15 -->
-                        <tr class="hover:bg-blue-50/40 transition">
-                            <td class="p-3.5 font-semibold text-gray-400">15</td>
-                            <td class="p-3.5 font-bold text-blue-700 whitespace-nowrap">Act.18</td>
-                            <td class="p-3.5">La investigación forense: la huella digital de un cibercriminal.</td>
-                            <td class="p-3.5 text-center">
-                                <a href="Act18.html" target="_blank" rel="noopener noreferrer" class="inline-block px-3.5 py-1.5 bg-gray-900 hover:bg-blue-600 text-white text-xs font-bold rounded-lg transition">Act18.html</a>
-                            </td>
-                            <td class="p-3.5 text-center">
-                                <a href="CalvilloGalvanFabiola-ACT18.pdf" target="_blank" rel="noopener noreferrer" class="inline-block px-3 py-1.5 bg-blue-50 hover:bg-blue-100 text-blue-700 text-xs font-bold rounded-lg transition">Descargar PDF</a>
-                            </td>
-                        </tr>
-                        <!-- 16 -->
-                        <tr class="hover:bg-blue-50/40 transition">
-                            <td class="p-3.5 font-semibold text-gray-400">16</td>
-                            <td class="p-3.5 font-bold text-blue-700 whitespace-nowrap">Act.19</td>
-                            <td class="p-3.5">Los primeros minutos cuentan: adquisición forense en escenas del crimen digital.</td>
-                            <td class="p-3.5 text-center">
-                                <a href="Act19.html" target="_blank" rel="noopener noreferrer" class="inline-block px-3.5 py-1.5 bg-gray-900 hover:bg-blue-600 text-white text-xs font-bold rounded-lg transition">Act19.html</a>
-                            </td>
-                            <td class="p-3.5 text-center">
-                                <a href="CalvilloGalvanFabiola-ACT19.pdf" target="_blank" rel="noopener noreferrer" class="inline-block px-3 py-1.5 bg-blue-50 hover:bg-blue-100 text-blue-700 text-xs font-bold rounded-lg transition">Descargar PDF</a>
-                            </td>
-                        </tr>
-                        <!-- 17 -->
-                        <tr class="hover:bg-blue-50/40 transition">
-                            <td class="p-3.5 font-semibold text-gray-400">17</td>
-                            <td class="p-3.5 font-bold text-indigo-700 whitespace-nowrap">PR01</td>
-                            <td class="p-3.5">De la teoría a la práctica: walkthrough en acción (guía y video).</td>
-                            <td class="p-3.5 text-center">
-                                <a href="proyectoP1.html" target="_blank" rel="noopener noreferrer" class="inline-block px-3.5 py-1.5 bg-gray-900 hover:bg-blue-600 text-white text-xs font-bold rounded-lg transition">PR01.html</a>
-                            </td>
-                            <td class="p-3.5 text-center">
-                                <a href="CalvilloGalvanFabiola_PR01.pdf" target="_blank" rel="noopener noreferrer" class="inline-block px-3 py-1.5 bg-blue-50 hover:bg-blue-100 text-blue-700 text-xs font-bold rounded-lg transition">Descargar PDF</a>
-                            </td>
-                        </tr>
-                        <!-- 18 -->
-                        <tr class="hover:bg-blue-50/40 transition">
-                            <td class="p-3.5 font-semibold text-gray-400">18</td>
-                            <td class="p-3.5 font-bold text-indigo-700 whitespace-nowrap">PR03</td>
-                            <td class="p-3.5">Operación narcos.</td>
-                            <td class="p-3.5 text-center">
-                                <a href="PR03.html" target="_blank" rel="noopener noreferrer" class="inline-block px-3.5 py-1.5 bg-gray-900 hover:bg-blue-600 text-white text-xs font-bold rounded-lg transition">PR03.html</a>
-                            </td>
-                            <td class="p-3.5 text-center">
-                                <a href="CalvilloGalvanFabiola_PR03.pdf" target="_blank" rel="noopener noreferrer" class="inline-block px-3 py-1.5 bg-blue-50 hover:bg-blue-100 text-blue-700 text-xs font-bold rounded-lg transition">Descargar PDF</a>
-                            </td>
-                        </tr>
-                    </tbody>
+                    <tbody id="tableBody" class="divide-y divide-gray-100 text-gray-700"></tbody>
                 </table>
+            </div>
+
+            <!-- VISTA TARJETAS -->
+            <div id="gridContainer" class="hidden grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+
+            <!-- MENSAJE SIN RESULTADOS -->
+            <div id="emptyState" class="hidden text-center py-12 space-y-3">
+                <p class="text-base font-bold text-gray-800">No se encontraron actividades con ese filtro</p>
+                <p class="text-xs text-gray-500">Prueba con otra palabra clave o haz clic en "Limpiar" para ver todo el índice.</p>
             </div>
         </section>
 
@@ -342,13 +214,170 @@
     </footer>
 
     <script>
+        const items = [
+            { num: 1, code: "Act.01", title: "Análisis en grupo de un ciberataque real y su impacto empresarial.", html: "Act01.html", pdf: "CalvilloGalvanFabiola_ACT01.pdf", category: "general", tag: "Incidente y Riesgo" },
+            { num: 2, code: "Act.03", title: "No presiones Esc... todavía.", html: "UPSLPware.html", pdf: "CalvilloGalvanFabiola_ACT03.pdf", category: "general", tag: "Malware / Simulación" },
+            { num: 3, code: "Act.04", title: "Una página demasiado convincente.", html: "Act04.html", pdf: "CalvilloGalvanFabiola_ACT04.pdf", category: "general", tag: "Ingeniería Social" },
+            { num: 4, code: "Act.07", title: "Road to hall of fame (Lab File Path traversal - simple case).", html: "Act07.html", pdf: "CalvilloGalvanFabiola_ACT07.pdf", category: "traversal", tag: "Path Traversal" },
+            { num: 5, code: "Act.08", title: "Road to hall of fame (Lab File Path traversal - traversal sequences blocked with absolute path bypass).", html: "Act08.html", pdf: "CalvilloGalvanFabiola_ACT08.pdf", category: "traversal", tag: "Path Traversal" },
+            { num: 6, code: "Act.09", title: "Road to hall of fame (Lab File Path traversal - traversal sequences stripped non-recursively).", html: "Act09.html", pdf: "CalvilloGalvanFabiola_ACT09.pdf", category: "traversal", tag: "Path Traversal" },
+            { num: 7, code: "Act.10", title: "Road to hall of fame (Lab File Path traversal - traversal sequences stripped with superfluous url-decode).", html: "Act10.html", pdf: "CalvilloGalvanFabiola_ACT10.pdf", category: "traversal", tag: "Path Traversal" },
+            { num: 8, code: "Act.11", title: "Road to hall of fame (Lab File Path traversal - validation of start of path).", html: "Act11.html", pdf: "CalvilloGalvanFabiola_ACT11.pdf", category: "traversal", tag: "Path Traversal" },
+            { num: 9, code: "Act.12", title: "Road to hall of fame (Lab File Path traversal - validation of file extensión with null byte bypass).", html: "Act12.html", pdf: "CalvilloGalvanFabiola_ACT12.pdf", category: "traversal", tag: "Path Traversal" },
+            { num: 10, code: "Act.13", title: "Red team report: pentesting My File Server 1.", html: "Act13.html", pdf: "CalvilloGalvanFabiola_ACT13.pdf", category: "forense", tag: "Red Team" },
+            { num: 11, code: "Act.14", title: "Práctica de Seguridad Informática – Actividad 14.", html: "Act14.html", pdf: "CalvilloGalvanFabiola_ACT14.pdf", category: "forense", tag: "Práctica" },
+            { num: 12, code: "Act.15", title: "La fotografía como testigo: extracción de metadatos GPS para geolocalización.", html: "Act15.html", pdf: "CalvilloGalvanFabiola_ACT15.pdf", category: "forense", tag: "OSINT / Forense" },
+            { num: 13, code: "Act.16", title: "La verdad en los bits: adquisición forense con FTK Imager.", html: "Act16.html", pdf: "CalvilloGalvanFabiola_ACT16.pdf", category: "forense", tag: "Informática Forense" },
+            { num: 15, code: "Act.18", title: "La investigación forense: la huella digital de un cibercriminal.", html: "Act18.html", pdf: "CalvilloGalvanFabiola-ACT18.pdf", category: "forense", tag: "Autopsy / Forense" },
+            { num: 16, code: "Act.19", title: "Los primeros minutos cuentan: adquisición forense en escenas del crimen digital.", html: "Act19.html", pdf: "CalvilloGalvanFabiola-ACT19.pdf", category: "forense", tag: "Respuesta a Incidentes" },
+            { num: 17, code: "PR01", title: "De la teoría a la práctica: walkthrough en acción (guía y video).", html: "proyectoP1.html", pdf: "CalvilloGalvanFabiola_PR01.pdf", category: "proyectos", tag: "Proyecto Parcial 1" },
+            { num: 18, code: "PR03", title: "Operación narcos.", html: "PR03.html", pdf: "CalvilloGalvanFabiola_PR03.pdf", category: "proyectos", tag: "Proyecto Parcial 3" }
+        ];
+
+        let currentFilter = 'all';
+        let currentQuery = '';
+        let currentView = 'table';
+
+        const tableBody = document.getElementById('tableBody');
+        const gridContainer = document.getElementById('gridContainer');
+        const tableContainer = document.getElementById('tableContainer');
+        const emptyState = document.getElementById('emptyState');
+        const resultsCount = document.getElementById('resultsCount');
+        const totalBadge = document.getElementById('totalBadge');
+        const searchInput = document.getElementById('searchInput');
+        const resetBtn = document.getElementById('resetBtn');
+        const tableViewBtn = document.getElementById('tableViewBtn');
+        const gridViewBtn = document.getElementById('gridViewBtn');
+
+        totalBadge.textContent = `${items.length} Entregas disponibles`;
+
+        function getFilteredItems() {
+            const q = currentQuery.trim().toLowerCase();
+            return items.filter(item => {
+                const matchesCategory = currentFilter === 'all' || item.category === currentFilter;
+                const matchesSearch = !q ||
+                    item.code.toLowerCase().includes(q) ||
+                    item.title.toLowerCase().includes(q) ||
+                    item.html.toLowerCase().includes(q) ||
+                    item.tag.toLowerCase().includes(q);
+                return matchesCategory && matchesSearch;
+            });
+        }
+
+        function render() {
+            const filtered = getFilteredItems();
+            resultsCount.textContent = `Mostrando ${filtered.length} de ${items.length}`;
+
+            if (filtered.length === 0) {
+                tableContainer.classList.add('hidden');
+                gridContainer.classList.add('hidden');
+                emptyState.classList.remove('hidden');
+                return;
+            }
+
+            emptyState.classList.add('hidden');
+
+            if (currentView === 'table') {
+                tableContainer.classList.remove('hidden');
+                gridContainer.classList.add('hidden');
+
+                tableBody.innerHTML = filtered.map(item => {
+                    const codeColor = item.category === 'proyectos' ? 'text-indigo-700' : 'text-blue-700';
+                    return `
+                        <tr class="hover:bg-blue-50/40 transition">
+                            <td class="p-3.5 font-semibold text-gray-400">${item.num}</td>
+                            <td class="p-3.5 font-bold ${codeColor} whitespace-nowrap">${item.code}</td>
+                            <td class="p-3.5">
+                                <span class="font-medium text-gray-800">${item.title}</span>
+                                <span class="ml-2 inline-block px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider rounded bg-gray-100 text-gray-500">${item.tag}</span>
+                            </td>
+                            <td class="p-3.5 text-center">
+                                <a href="${item.html}" target="_blank" rel="noopener noreferrer" class="inline-block px-3.5 py-1.5 bg-gray-900 hover:bg-blue-600 text-white text-xs font-bold rounded-lg transition">${item.html}</a>
+                            </td>
+                            <td class="p-3.5 text-center">
+                                <a href="${item.pdf}" target="_blank" rel="noopener noreferrer" class="inline-block px-3 py-1.5 bg-blue-50 hover:bg-blue-100 text-blue-700 text-xs font-bold rounded-lg transition">Descargar PDF</a>
+                            </td>
+                        </tr>
+                    `;
+                }).join('');
+            } else {
+                tableContainer.classList.add('hidden');
+                gridContainer.classList.remove('hidden');
+                gridContainer.classList.add('grid');
+
+                gridContainer.innerHTML = filtered.map(item => {
+                    const badgeStyle = item.category === 'proyectos'
+                        ? 'bg-indigo-50 text-indigo-700'
+                        : 'bg-blue-50 text-blue-700';
+                    return `
+                        <div class="p-5 rounded-2xl border border-gray-200 bg-white hover:border-blue-400 hover:shadow-md transition flex flex-col justify-between space-y-4">
+                            <div class="space-y-2.5">
+                                <div class="flex items-center justify-between gap-2">
+                                    <span class="px-2.5 py-1 text-xs font-extrabold rounded-lg ${badgeStyle}">${item.code}</span>
+                                    <span class="text-[11px] font-semibold text-gray-400">#${item.num} · ${item.tag}</span>
+                                </div>
+                                <h3 class="text-sm font-bold text-gray-900 leading-snug">${item.title}</h3>
+                            </div>
+                            <div class="pt-3 border-t border-gray-100 flex items-center gap-2">
+                                <a href="${item.html}" target="_blank" rel="noopener noreferrer" class="flex-1 text-center px-3 py-2 bg-gray-900 hover:bg-blue-600 text-white text-xs font-bold rounded-xl transition">
+                                    Abrir ${item.html}
+                                </a>
+                                <a href="${item.pdf}" target="_blank" rel="noopener noreferrer" class="px-3 py-2 bg-blue-50 hover:bg-blue-100 text-blue-700 text-xs font-bold rounded-xl transition">
+                                    PDF
+                                </a>
+                            </div>
+                        </div>
+                    `;
+                }).join('');
+            }
+        }
+
+        searchInput.addEventListener('input', (e) => {
+            currentQuery = e.target.value;
+            render();
+        });
+
+        document.querySelectorAll('.filter-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                currentFilter = btn.dataset.filter;
+                render();
+            });
+        });
+
+        resetBtn.addEventListener('click', () => {
+            currentFilter = 'all';
+            currentQuery = '';
+            searchInput.value = '';
+            document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+            document.querySelector('.filter-btn[data-filter="all"]').classList.add('active');
+            render();
+        });
+
+        tableViewBtn.addEventListener('click', () => {
+            currentView = 'table';
+            tableViewBtn.classList.add('active');
+            gridViewBtn.classList.remove('active');
+            render();
+        });
+
+        gridViewBtn.addEventListener('click', () => {
+            currentView = 'grid';
+            gridViewBtn.classList.add('active');
+            tableViewBtn.classList.remove('active');
+            render();
+        });
+
         const menuBtn = document.getElementById('menuBtn');
         const mobileMenu = document.getElementById('mobileMenu');
-        if(menuBtn && mobileMenu) {
+        if (menuBtn && mobileMenu) {
             menuBtn.addEventListener('click', () => {
                 mobileMenu.classList.toggle('hidden');
             });
         }
+
+        render();
     </script>
 
 </body>
