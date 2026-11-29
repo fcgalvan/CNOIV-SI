@@ -9,35 +9,62 @@
     <style>
         body { 
             font-family: 'Plus Jakarta Sans', sans-serif; 
-            background-color: #f8fafc; 
-            color: #1f2937; 
+            background-color: #f1f5f9; 
+            color: #0f172a; 
         }
-        .main-card {
-            background: linear-gradient(135deg, rgba(37, 99, 235, 0.05) 0%, rgba(147, 51, 234, 0.05) 50%, rgba(239, 68, 68, 0.05) 100%);
-            border-radius: 2rem;
-            border: 1px solid rgba(229, 231, 235, 0.8);
-            box-shadow: 0 10px 30px -5px rgba(0, 0, 0, 0.03);
+        .cyber-hero {
+            background: radial-gradient(circle at top right, rgba(59, 130, 246, 0.25), transparent 45%),
+                        radial-gradient(circle at bottom left, rgba(168, 85, 247, 0.22), transparent 50%),
+                        linear-gradient(135deg, #0f172a 0%, #1e293b 55%, #172554 100%);
+            position: relative;
+            overflow: hidden;
         }
-        .content-card {
+        .cyber-grid {
+            background-image: linear-gradient(to right, rgba(255,255,255,0.04) 1px, transparent 1px),
+                              linear-gradient(to bottom, rgba(255,255,255,0.04) 1px, transparent 1px);
+            background-size: 28px 28px;
+        }
+        .glass-stat {
+            background: rgba(255, 255, 255, 0.07);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            transition: all 0.25s ease;
+        }
+        .glass-stat:hover, .glass-stat.active-stat {
+            background: rgba(59, 130, 246, 0.24);
+            border-color: #60a5fa;
+            transform: translateY(-3px);
+            box-shadow: 0 12px 24px -8px rgba(37, 99, 235, 0.45);
+        }
+        .item-card {
             background: #ffffff;
-            border-radius: 1rem;
-            border: 1px solid #e5e7eb;
+            border-radius: 1.25rem;
+            border: 1px solid #e2e8f0;
             transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
         }
-        .content-card:hover {
+        .item-card:hover {
+            transform: translateY(-4px);
             border-color: #3b82f6;
-            transform: translateY(-2px);
-            box-shadow: 0 15px 30px -10px rgba(59, 130, 246, 0.1);
+            box-shadow: 0 20px 35px -12px rgba(37, 99, 235, 0.16);
         }
-        .filter-btn.active {
-            background-color: #2563eb;
+        .filter-pill.active {
+            background: linear-gradient(135deg, #2563eb, #4f46e5);
             color: #ffffff;
-            border-color: #2563eb;
-            box-shadow: 0 4px 12px -2px rgba(37, 99, 235, 0.35);
+            border-color: transparent;
+            box-shadow: 0 6px 16px -4px rgba(37, 99, 235, 0.45);
         }
-        .view-btn.active {
-            background-color: #111827;
+        .view-toggle.active {
+            background-color: #0f172a;
             color: #ffffff;
+        }
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .animate-fade-up {
+            animation: fadeUp 0.28s ease-out forwards;
         }
     </style>
 </head>
@@ -49,20 +76,20 @@
     </div>
 
     <!-- MENÚ DE NAVEGACIÓN -->
-    <nav class="bg-white/90 backdrop-blur-md border-b border-gray-100 sticky top-0 z-50 px-6 py-4 shadow-sm">
+    <nav class="bg-white/90 backdrop-blur-md border-b border-slate-200/80 sticky top-0 z-40 px-6 py-4 shadow-sm">
         <div class="container mx-auto flex justify-between items-center max-w-7xl">
             <div class="flex items-center gap-4">
                 <img src="UPSLP_LOGO.png" alt="Logo UPSLP" class="h-8 md:h-10 w-auto object-contain">
-                <span class="text-xs md:text-sm font-bold tracking-tight text-gray-900 uppercase">
+                <span class="text-xs md:text-sm font-bold tracking-tight text-slate-900 uppercase">
                     PORTAFOLIO<span class="text-blue-600">.</span>CNO IV
                 </span>
             </div>
-            <button id="menuBtn" class="md:hidden text-gray-600 hover:text-gray-900 focus:outline-none p-1">
+            <button id="menuBtn" class="md:hidden text-slate-600 hover:text-slate-900 focus:outline-none p-1">
                 <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
                 </svg>
             </button>
-            <div class="hidden md:flex space-x-6 text-xs font-semibold tracking-wider text-gray-600 uppercase">
+            <div class="hidden md:flex space-x-6 text-xs font-semibold tracking-wider text-slate-600 uppercase">
                 <a href="index.html" class="hover:text-blue-600 transition">Inicio</a>
                 <a href="parcial1.html" class="hover:text-blue-600 transition">Parcial 1</a>
                 <a href="parcial2.html" class="hover:text-blue-600 transition">Parcial 2</a>
@@ -73,7 +100,7 @@
                 <a href="index.html#contacto" class="hover:text-blue-600 transition">Contacto</a>
             </div>
         </div>
-        <div id="mobileMenu" class="hidden md:hidden mt-4 pt-4 border-t border-gray-100 flex flex-col space-y-3 text-xs font-semibold tracking-wider text-gray-600 uppercase">
+        <div id="mobileMenu" class="hidden md:hidden mt-4 pt-4 border-t border-slate-100 flex flex-col space-y-3 text-xs font-semibold tracking-wider text-slate-600 uppercase">
             <a href="index.html" class="hover:text-blue-600 transition py-1">Inicio</a>
             <a href="parcial1.html" class="hover:text-blue-600 transition py-1">Parcial 1</a>
             <a href="parcial2.html" class="hover:text-blue-600 transition py-1">Parcial 2</a>
@@ -85,214 +112,415 @@
         </div>
     </nav>
 
-    <!-- ENCABEZADO -->
-    <header class="container mx-auto px-6 py-12 max-w-6xl">
-        <div class="main-card p-8 md:p-14 flex flex-col lg:flex-row justify-between items-start lg:items-center gap-8">
-            <div class="space-y-4 max-w-2xl">
-                <span class="inline-block px-3.5 py-1.5 bg-blue-600 text-white text-[11px] font-extrabold uppercase tracking-widest rounded-full shadow-sm">
-                    CNO IV – Seguridad Informática
-                </span>
-                <h1 class="text-3xl sm:text-5xl font-extrabold text-gray-900 tracking-tight leading-tight">
-                    Índice General del Portafolio
-                </h1>
-                <p class="text-gray-600 text-sm md:text-base font-light leading-relaxed">
-                    Directorio interactivo de las actividades y proyectos evaluables correspondientes al curso de Seguridad Informática (Otoño 2026). Filtra por tema, busca por palabra clave o alterna entre tabla y tarjetas.
-                </p>
-            </div>
+    <!-- HERO INTERACTIVO TIPO DASHBOARD -->
+    <header class="cyber-hero text-white">
+        <div class="cyber-grid">
+            <div class="container mx-auto px-6 py-12 md:py-16 max-w-6xl space-y-10">
+                <div class="flex flex-col lg:flex-row justify-between items-start lg:items-center gap-8">
+                    <div class="space-y-4 max-w-2xl">
+                        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-blue-500/20 border border-blue-400/30 text-blue-200 text-[11px] font-extrabold uppercase tracking-widest">
+                            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                            CNO IV – Seguridad Informática · UPSLP
+                        </div>
+                        <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight leading-tight">
+                            Índice Interactivo del <span class="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 via-cyan-300 to-purple-400">Portafolio</span>
+                        </h1>
+                        <p class="text-slate-300 text-sm md:text-base font-light leading-relaxed">
+                            Explora, filtra y previsualiza las entregas del ciclo Otoño 2026. Haz clic en cualquier tarjeta métrica para filtrar por módulo o presiona <kbd class="px-2 py-0.5 text-xs font-semibold bg-white/10 border border-white/20 rounded">/</kbd> para buscar al instante.
+                        </p>
+                    </div>
 
-            <div class="bg-white p-6 rounded-3xl border border-gray-100 shadow-md text-center w-full lg:w-72 flex-shrink-0">
-                <span class="text-xs font-bold uppercase tracking-wider text-gray-400">Alumna</span>
-                <p class="font-bold text-gray-900 text-sm mt-1">Fabiola Calvillo Galván</p>
-                <p class="text-xs text-blue-600 font-semibold mt-0.5">Matrícula: 182455</p>
-                <div class="mt-4 pt-4 border-t border-gray-100">
-                    <span id="totalBadge" class="inline-flex items-center gap-1.5 text-xs font-semibold text-blue-700 bg-blue-50 px-3 py-1 rounded-full">
-                        17 Entregas disponibles
-                    </span>
+                    <!-- TARJETA ALUMNA -->
+                    <div class="bg-white/10 backdrop-blur-md p-6 rounded-3xl border border-white/15 shadow-xl w-full lg:w-72 flex-shrink-0">
+                        <div class="flex items-center gap-3.5">
+                            <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-blue-500 to-purple-600 flex items-center justify-center font-extrabold text-lg shadow-lg">
+                                FC
+                            </div>
+                            <div>
+                                <span class="text-[10px] font-bold uppercase tracking-widest text-blue-300">Alumna</span>
+                                <p class="font-bold text-white text-sm leading-snug">Fabiola Calvillo Galván</p>
+                                <p class="text-xs text-slate-300 font-medium">Matrícula: 182455</p>
+                            </div>
+                        </div>
+                        <div class="mt-4 pt-4 border-t border-white/10 flex items-center justify-between text-xs">
+                            <span class="text-slate-300">Total indexado</span>
+                            <span id="heroTotalCount" class="font-extrabold text-cyan-300">17 entregas</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- TARJETAS MÉTRICAS CLICABLES -->
+                <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3.5">
+                    <button data-stat-filter="all" class="glass-stat active-stat text-left p-4 rounded-2xl">
+                        <span class="text-[11px] font-bold uppercase tracking-wider text-blue-300">Portafolio</span>
+                        <div class="text-2xl font-extrabold mt-1" id="statAll">17</div>
+                        <p class="text-xs text-slate-300 mt-0.5">Todas las entregas</p>
+                    </button>
+                    <button data-stat-filter="general" class="glass-stat text-left p-4 rounded-2xl">
+                        <span class="text-[11px] font-bold uppercase tracking-wider text-rose-300">Fundamentos</span>
+                        <div class="text-2xl font-extrabold mt-1" id="statGeneral">3</div>
+                        <p class="text-xs text-slate-300 mt-0.5">Riesgo y Phishing</p>
+                    </button>
+                    <button data-stat-filter="traversal" class="glass-stat text-left p-4 rounded-2xl">
+                        <span class="text-[11px] font-bold uppercase tracking-wider text-amber-300">Hall of Fame</span>
+                        <div class="text-2xl font-extrabold mt-1" id="statTraversal">6</div>
+                        <p class="text-xs text-slate-300 mt-0.5">Labs Path Traversal</p>
+                    </button>
+                    <button data-stat-filter="forense" class="glass-stat text-left p-4 rounded-2xl">
+                        <span class="text-[11px] font-bold uppercase tracking-wider text-emerald-300">Forense &amp; Red Team</span>
+                        <div class="text-2xl font-extrabold mt-1" id="statForense">6</div>
+                        <p class="text-xs text-slate-300 mt-0.5">Autopsy, FTK y OSINT</p>
+                    </button>
+                    <button data-stat-filter="proyectos" class="glass-stat text-left p-4 rounded-2xl col-span-2 sm:col-span-1">
+                        <span class="text-[11px] font-bold uppercase tracking-wider text-purple-300">Proyectos</span>
+                        <div class="text-2xl font-extrabold mt-1" id="statProyectos">2</div>
+                        <p class="text-xs text-slate-300 mt-0.5">PR01 y PR03</p>
+                    </button>
                 </div>
             </div>
         </div>
     </header>
 
-    <!-- CONTENIDO PRINCIPAL -->
-    <main class="container mx-auto px-6 pb-20 max-w-6xl space-y-6">
+    <!-- PANEL PRINCIPAL -->
+    <main class="container mx-auto px-6 -mt-6 pb-20 max-w-6xl space-y-6 relative z-10">
 
-        <!-- BARRA DE CONTROL INTERACTIVA -->
-        <section class="content-card p-5 md:p-6 shadow-sm space-y-4">
-            <div class="flex flex-col md:flex-row gap-3 items-stretch md:items-center justify-between">
+        <!-- BARRA DE HERRAMIENTAS INTERACTIVA -->
+        <section class="bg-white rounded-3xl border border-slate-200/90 p-5 md:p-6 shadow-lg shadow-slate-200/50 space-y-4">
+            <div class="flex flex-col lg:flex-row gap-3 items-stretch lg:items-center justify-between">
                 <!-- Buscador -->
                 <div class="relative flex-1">
-                    <svg class="w-4 h-4 text-gray-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <svg class="w-4 h-4 text-slate-400 absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 103.5 10.5a7.5 7.5 0 0013.15 6.15z"></path>
                     </svg>
                     <input 
                         id="searchInput" 
                         type="text" 
-                        placeholder="Buscar por clave (Act.15, PR01), tema, herramienta o palabra..." 
-                        class="w-full pl-10 pr-4 py-2.5 text-sm bg-gray-50 border border-gray-200 rounded-xl focus:outline-none focus:bg-white focus:border-blue-500 transition"
+                        placeholder="Buscar actividad, archivo HTML, herramienta (FTK, Autopsy, Path Traversal)..." 
+                        class="w-full pl-11 pr-20 py-3 text-sm bg-slate-50 border border-slate-200 rounded-2xl focus:outline-none focus:bg-white focus:border-blue-500 focus:ring-4 focus:ring-blue-500/10 transition"
                     >
+                    <button id="clearSearchBtn" class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-xs font-bold text-slate-400 hover:text-slate-700 px-2 py-1">
+                        ✕ Limpiar
+                    </button>
                 </div>
 
-                <!-- Selector de Vista + Limpiar -->
-                <div class="flex items-center gap-2 justify-end">
-                    <button id="resetBtn" class="px-3.5 py-2.5 text-xs font-bold text-gray-600 hover:text-gray-900 bg-gray-100 hover:bg-gray-200 rounded-xl transition">
-                        Limpiar
+                <!-- Controles derechos: Ordenar + Vista -->
+                <div class="flex flex-wrap items-center gap-2.5 justify-between sm:justify-end">
+                    <select id="sortSelect" class="px-3.5 py-2.5 text-xs font-bold text-slate-700 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:border-blue-500 cursor-pointer">
+                        <option value="num-asc">Orden: # Ascendente</option>
+                        <option value="num-desc">Orden: # Descendente</option>
+                        <option value="alpha">Orden: Título A–Z</option>
+                    </select>
+
+                    <button id="favFilterBtn" class="px-3.5 py-2.5 text-xs font-bold rounded-xl border border-slate-200 bg-slate-50 text-slate-700 hover:border-amber-400 transition flex items-center gap-1.5">
+                        <span>★</span> Favoritos (<span id="favCount">0</span>)
                     </button>
-                    <div class="inline-flex rounded-xl bg-gray-100 p-1 border border-gray-200">
-                        <button id="tableViewBtn" class="view-btn active px-3 py-1.5 rounded-lg text-xs font-bold transition" title="Vista de tabla">
-                            ☰ Tabla
-                        </button>
-                        <button id="gridViewBtn" class="view-btn px-3 py-1.5 rounded-lg text-xs font-bold text-gray-600 hover:text-gray-900 transition" title="Vista de tarjetas">
+
+                    <div class="inline-flex rounded-xl bg-slate-100 p-1 border border-slate-200">
+                        <button id="gridViewBtn" class="view-toggle active px-3.5 py-1.5 rounded-lg text-xs font-bold transition">
                             ⊞ Tarjetas
+                        </button>
+                        <button id="tableViewBtn" class="view-toggle px-3.5 py-1.5 rounded-lg text-xs font-bold text-slate-600 hover:text-slate-900 transition">
+                            ☰ Tabla
                         </button>
                     </div>
                 </div>
             </div>
 
-            <!-- Filtros por categoría -->
-            <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
+            <!-- Píldoras de filtro + Contador -->
+            <div class="flex flex-wrap items-center justify-between gap-3 pt-1 border-t border-slate-100">
                 <div id="filterGroup" class="flex flex-wrap gap-2">
-                    <button data-filter="all" class="filter-btn active px-3.5 py-1.5 text-xs font-bold rounded-full border border-gray-200 bg-white text-gray-700 hover:border-blue-400 transition">
+                    <button data-filter="all" class="filter-pill active px-3.5 py-1.5 text-xs font-bold rounded-full border border-slate-200 bg-white text-slate-700 hover:border-blue-400 transition">
                         Todos
                     </button>
-                    <button data-filter="general" class="filter-btn px-3.5 py-1.5 text-xs font-bold rounded-full border border-gray-200 bg-white text-gray-700 hover:border-blue-400 transition">
+                    <button data-filter="general" class="filter-pill px-3.5 py-1.5 text-xs font-bold rounded-full border border-slate-200 bg-white text-slate-700 hover:border-blue-400 transition">
                         Análisis y Phishing
                     </button>
-                    <button data-filter="traversal" class="filter-btn px-3.5 py-1.5 text-xs font-bold rounded-full border border-gray-200 bg-white text-gray-700 hover:border-blue-400 transition">
+                    <button data-filter="traversal" class="filter-pill px-3.5 py-1.5 text-xs font-bold rounded-full border border-slate-200 bg-white text-slate-700 hover:border-blue-400 transition">
                         Path Traversal (HoF)
                     </button>
-                    <button data-filter="forense" class="filter-btn px-3.5 py-1.5 text-xs font-bold rounded-full border border-gray-200 bg-white text-gray-700 hover:border-blue-400 transition">
+                    <button data-filter="forense" class="filter-pill px-3.5 py-1.5 text-xs font-bold rounded-full border border-slate-200 bg-white text-slate-700 hover:border-blue-400 transition">
                         Pentesting y Forense
                     </button>
-                    <button data-filter="proyectos" class="filter-btn px-3.5 py-1.5 text-xs font-bold rounded-full border border-gray-200 bg-white text-gray-700 hover:border-blue-400 transition">
+                    <button data-filter="proyectos" class="filter-pill px-3.5 py-1.5 text-xs font-bold rounded-full border border-slate-200 bg-white text-slate-700 hover:border-blue-400 transition">
                         Proyectos (PR)
                     </button>
                 </div>
-                <span id="resultsCount" class="text-xs font-semibold text-gray-500">
-                    Mostrando 17 de 17
-                </span>
+
+                <div class="flex items-center gap-3">
+                    <span id="resultsCount" class="text-xs font-bold text-slate-500">Mostrando 17 de 17</span>
+                    <button id="resetAllBtn" class="text-xs font-bold text-blue-600 hover:text-blue-800 underline">
+                        Restablecer
+                    </button>
+                </div>
             </div>
         </section>
 
-        <!-- CONTENEDOR DINÁMICO -->
-        <section class="content-card p-6 md:p-8 shadow-sm">
-            <!-- VISTA TABLA -->
-            <div id="tableContainer" class="overflow-x-auto">
-                <table class="w-full text-left border-collapse text-sm">
-                    <thead>
-                        <tr class="bg-gray-50 border-b text-xs uppercase tracking-wider text-gray-500">
-                            <th class="p-3.5 font-bold w-12">#</th>
-                            <th class="p-3.5 font-bold w-24">Clave</th>
-                            <th class="p-3.5 font-bold">Nombre de la actividad / proyecto</th>
-                            <th class="p-3.5 font-bold w-40 text-center">Página HTML</th>
-                            <th class="p-3.5 font-bold w-36 text-center">PDF</th>
-                        </tr>
-                    </thead>
-                    <tbody id="tableBody" class="divide-y divide-gray-100 text-gray-700"></tbody>
-                </table>
-            </div>
+        <!-- VISTA DE TARJETAS -->
+        <section id="gridContainer" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"></section>
 
-            <!-- VISTA TARJETAS -->
-            <div id="gridContainer" class="hidden grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+        <!-- VISTA DE TABLA -->
+        <section id="tableContainer" class="hidden bg-white rounded-3xl border border-slate-200/90 p-6 shadow-sm overflow-x-auto">
+            <table class="w-full text-left border-collapse text-sm">
+                <thead>
+                    <tr class="bg-slate-50 border-b border-slate-200 text-xs uppercase tracking-wider text-slate-500">
+                        <th class="p-3.5 font-bold w-12">★</th>
+                        <th class="p-3.5 font-bold w-12">#</th>
+                        <th class="p-3.5 font-bold w-24">Clave</th>
+                        <th class="p-3.5 font-bold">Nombre de la actividad / proyecto</th>
+                        <th class="p-3.5 font-bold w-40 text-center">Página HTML</th>
+                        <th class="p-3.5 font-bold w-36 text-center">PDF</th>
+                    </tr>
+                </thead>
+                <tbody id="tableBody" class="divide-y divide-slate-100 text-slate-700"></tbody>
+            </table>
+        </section>
 
-            <!-- MENSAJE SIN RESULTADOS -->
-            <div id="emptyState" class="hidden text-center py-12 space-y-3">
-                <p class="text-base font-bold text-gray-800">No se encontraron actividades con ese filtro</p>
-                <p class="text-xs text-gray-500">Prueba con otra palabra clave o haz clic en "Limpiar" para ver todo el índice.</p>
+        <!-- ESTADO VACÍO -->
+        <section id="emptyState" class="hidden bg-white rounded-3xl border border-slate-200 p-14 text-center space-y-4 shadow-sm">
+            <div class="w-14 h-14 mx-auto rounded-2xl bg-blue-50 text-blue-600 flex items-center justify-center text-2xl font-bold">
+                ?
             </div>
+            <h3 class="text-lg font-extrabold text-slate-900">No hay resultados para tu búsqueda</h3>
+            <p class="text-xs text-slate-500 max-w-md mx-auto">
+                No encontramos actividades que coincidan con los filtros activos. Intenta con otra palabra o limpia los filtros.
+            </p>
+            <button id="emptyResetBtn" class="px-5 py-2.5 bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold uppercase tracking-wider rounded-xl transition">
+                Mostrar todas las actividades
+            </button>
         </section>
 
     </main>
 
+    <!-- MODAL DE VISTA RÁPIDA -->
+    <div id="previewModal" class="hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-lg w-full p-7 shadow-2xl border border-slate-200 space-y-5 animate-fade-up">
+            <div class="flex items-start justify-between gap-4">
+                <div class="space-y-1">
+                    <span id="modalBadge" class="inline-block px-3 py-1 rounded-lg text-xs font-extrabold uppercase tracking-wider bg-blue-50 text-blue-700"></span>
+                    <h3 id="modalTitle" class="text-xl font-extrabold text-slate-900 leading-snug pt-1"></h3>
+                </div>
+                <button id="closeModalBtn" class="text-slate-400 hover:text-slate-700 p-1.5 rounded-xl hover:bg-slate-100 transition">
+                    ✕
+                </button>
+            </div>
+            <p id="modalSummary" class="text-sm text-slate-600 leading-relaxed bg-slate-50 p-4 rounded-2xl border border-slate-100"></p>
+            <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500">
+                <span>Archivo HTML: <strong id="modalHtmlName" class="text-slate-800"></strong></span>
+                <span>Documento: <strong id="modalPdfName" class="text-slate-800"></strong></span>
+            </div>
+            <div class="pt-2 flex flex-wrap gap-3">
+                <a id="modalHtmlLink" href="#" target="_blank" rel="noopener noreferrer" class="flex-1 text-center py-3 px-4 bg-slate-900 hover:bg-blue-600 text-white text-xs font-bold uppercase tracking-wider rounded-xl transition">
+                    Abrir Página HTML ↗
+                </a>
+                <a id="modalPdfLink" href="#" target="_blank" rel="noopener noreferrer" class="flex-1 text-center py-3 px-4 bg-blue-50 hover:bg-blue-100 text-blue-700 text-xs font-bold uppercase tracking-wider rounded-xl transition">
+                    Descargar PDF ↓
+                </a>
+            </div>
+        </div>
+    </div>
+
     <!-- PIE DE PÁGINA -->
-    <footer class="py-10 text-center border-t border-gray-100 bg-white">
-        <p class="text-gray-500 text-xs mb-2 px-4">
-            🔒 Sitio web protegido con <strong class="text-gray-800 font-medium">Certificado de Seguridad (HTTPS)</strong>.
+    <footer class="py-10 text-center border-t border-slate-200 bg-white">
+        <p class="text-slate-500 text-xs mb-2 px-4">
+            🔒 Sitio web protegido con <strong class="text-slate-800 font-medium">Certificado de Seguridad (HTTPS)</strong>.
         </p>
-        <p class="text-gray-400 text-[11px] px-4 tracking-wider uppercase font-medium">
+        <p class="text-slate-400 text-[11px] px-4 tracking-wider uppercase font-medium">
             © 2026 Fabiola Calvillo Galván. CNO IV - Seguridad Informática.
         </p>
     </footer>
 
     <script>
         const items = [
-            { num: 1, code: "Act.01", title: "Análisis en grupo de un ciberataque real y su impacto empresarial.", html: "Act01.html", pdf: "Equipo4-act01.pdf", category: "general", tag: "Incidente y Riesgo" },
-            { num: 2, code: "Act.03", title: "No presiones Esc... todavía.", html: "UPSLPware.html", pdf: "CalvilloGalvanFabiola_ACT03.pdf", category: "general", tag: "Malware / Simulación" },
-            { num: 3, code: "Act.04", title: "Una página demasiado convincente.", html: "Act04.html", pdf: "CalvilloGalvanFabiola_ACT04.pdf", category: "general", tag: "Ingeniería Social" },
-            { num: 4, code: "Act.07", title: "Road to hall of fame (Lab File Path traversal - simple case).", html: "Act07.html", pdf: "CalvilloGalvanFabiola_ACT07.pdf", category: "traversal", tag: "Path Traversal" },
-            { num: 5, code: "Act.08", title: "Road to hall of fame (Lab File Path traversal - traversal sequences blocked with absolute path bypass).", html: "Act08.html", pdf: "CalvilloGalvanFabiola_ACT08.pdf", category: "traversal", tag: "Path Traversal" },
-            { num: 6, code: "Act.09", title: "Road to hall of fame (Lab File Path traversal - traversal sequences stripped non-recursively).", html: "Act09.html", pdf: "CalvilloGalvanFabiola_ACT09.pdf", category: "traversal", tag: "Path Traversal" },
-            { num: 7, code: "Act.10", title: "Road to hall of fame (Lab File Path traversal - traversal sequences stripped with superfluous url-decode).", html: "Act10.html", pdf: "CalvilloGalvanFabiola_ACT10.pdf", category: "traversal", tag: "Path Traversal" },
-            { num: 8, code: "Act.11", title: "Road to hall of fame (Lab File Path traversal - validation of start of path).", html: "Act11.html", pdf: "CalvilloGalvanFabiola_ACT11.pdf", category: "traversal", tag: "Path Traversal" },
-            { num: 9, code: "Act.12", title: "Road to hall of fame (Lab File Path traversal - validation of file extensión with null byte bypass).", html: "Act12.html", pdf: "CalvilloGalvanFabiola_ACT12.pdf", category: "traversal", tag: "Path Traversal" },
-            { num: 10, code: "Act.13", title: "Red team report: pentesting My File Server 1.", html: "Act13.html", pdf: "CalvilloGalvanFabiola_ACT13.pdf", category: "forense", tag: "Red Team" },
-            { num: 11, code: "Act.14", title: "Práctica de Seguridad Informática – Actividad 14.", html: "Act14.html", pdf: "CalvilloGalvanFabiola_ACT14.pdf", category: "forense", tag: "Práctica" },
-            { num: 12, code: "Act.15", title: "La fotografía como testigo: extracción de metadatos GPS para geolocalización.", html: "Act15.html", pdf: "CalvilloGalvanFabiola_ACT15.pdf", category: "forense", tag: "OSINT / Forense" },
-            { num: 13, code: "Act.16", title: "La verdad en los bits: adquisición forense con FTK Imager.", html: "Act16.html", pdf: "CalvilloGalvanFabiola_ACT16.pdf", category: "forense", tag: "Informática Forense" },
-            { num: 15, code: "Act.18", title: "La investigación forense: la huella digital de un cibercriminal.", html: "Act18.html", pdf: "CalvilloGalvanFabiola-ACT18.pdf", category: "forense", tag: "Autopsy / Forense" },
-            { num: 16, code: "Act.19", title: "Los primeros minutos cuentan: adquisición forense en escenas del crimen digital.", html: "Act19.html", pdf: "CalvilloGalvanFabiola-ACT19.pdf", category: "forense", tag: "Respuesta a Incidentes" },
-            { num: 17, code: "PR01", title: "De la teoría a la práctica: walkthrough en acción (guía y video).", html: "proyectoP1.html", pdf: "CalvilloGalvanFabiola_PR01.pdf", category: "proyectos", tag: "Proyecto Parcial 1" },
-            { num: 18, code: "PR03", title: "Operación narcos.", html: "PR03.html", pdf: "CalvilloGalvanFabiola_PR03.pdf", category: "proyectos", tag: "Proyecto Parcial 3" }
+            { num: 1, code: "Act.01", title: "Análisis en grupo de un ciberataque real y su impacto empresarial.", html: "Act01.html", pdf: "Equipo4-act01.pdf", category: "general", tag: "Incidente y Riesgo", summary: "Informe ejecutivo grupal sobre el incidente de brecha de datos en Equifax (2017), vector CVE-2017-5638, impacto CIA y costos." },
+            { num: 2, code: "Act.03", title: "No presiones Esc... todavía.", html: "UPSLPware.html", pdf: "CalvilloGalvanFabiola_ACT03.pdf", category: "general", tag: "Malware / Simulación", summary: "Simulación académica interactiva sobre comportamiento de ransomware y concientización ante bloqueos de pantalla." },
+            { num: 3, code: "Act.04", title: "Una página demasiado convincente.", html: "Act04.html", pdf: "CalvilloGalvanFabiola_ACT04.pdf", category: "general", tag: "Ingeniería Social", summary: "Análisis y laboratorio práctico sobre vectores de phishing, clonación web y medidas de detección para usuarios." },
+            { num: 4, code: "Act.07", title: "Road to hall of fame (Lab File Path traversal - simple case).", html: "Act07.html", pdf: "CalvilloGalvanFabiola_ACT07.pdf", category: "traversal", tag: "Path Traversal", summary: "Explotación básica de Path Traversal mediante secuencias ../ para lectura del archivo /etc/passwd." },
+            { num: 5, code: "Act.08", title: "Road to hall of fame (Lab File Path traversal - traversal sequences blocked with absolute path bypass).", html: "Act08.html", pdf: "CalvilloGalvanFabiola_ACT08.pdf", category: "traversal", tag: "Path Traversal", summary: "Evasión de bloqueo de secuencias relativas utilizando rutas absolutas directamente desde la raíz del sistema." },
+            { num: 6, code: "Act.09", title: "Road to hall of fame (Lab File Path traversal - traversal sequences stripped non-recursively).", html: "Act09.html", pdf: "CalvilloGalvanFabiola_ACT09.pdf", category: "traversal", tag: "Path Traversal", summary: "Bypass de sanitización no recursiva mediante secuencias anidadas como ....//....//." },
+            { num: 7, code: "Act.10", title: "Road to hall of fame (Lab File Path traversal - traversal sequences stripped with superfluous url-decode).", html: "Act10.html", pdf: "CalvilloGalvanFabiola_ACT10.pdf", category: "traversal", tag: "Path Traversal", summary: "Doble codificación URL (%252e%252e%252f) para evadir filtros que decodifican la entrada antes de validar." },
+            { num: 8, code: "Act.11", title: "Road to hall of fame (Lab File Path traversal - validation of start of path).", html: "Act11.html", pdf: "CalvilloGalvanFabiola_ACT11.pdf", category: "traversal", tag: "Path Traversal", summary: "Evasión de validación de prefijo de directorio manteniendo la ruta base esperada seguida de secuencias transversales." },
+            { num: 9, code: "Act.12", title: "Road to hall of fame (Lab File Path traversal - validation of file extensión with null byte bypass).", html: "Act12.html", pdf: "CalvilloGalvanFabiola_ACT12.pdf", category: "traversal", tag: "Path Traversal", summary: "Uso de byte nulo (%00) para truncar la validación de extensión esperada y acceder a archivos del sistema." },
+            { num: 10, code: "Act.13", title: "Red team report: pentesting My File Server 1.", html: "Act13.html", pdf: "CalvilloGalvanFabiola_ACT13.pdf", category: "forense", tag: "Red Team", summary: "Reporte técnico de pruebas de penetración: enumeración, explotación y recomendaciones de remediación sobre My File Server 1." },
+            { num: 11, code: "Act.14", title: "Práctica de Seguridad Informática – Actividad 14.", html: "Act14.html", pdf: "CalvilloGalvanFabiola_ACT14.pdf", category: "forense", tag: "Práctica", summary: "Desarrollo práctico de análisis de seguridad y documentación técnica correspondiente a la Actividad 14." },
+            { num: 12, code: "Act.15", title: "La fotografía como testigo: extracción de metadatos GPS para geolocalización.", html: "Act15.html", pdf: "CalvilloGalvanFabiola_ACT15.pdf", category: "forense", tag: "OSINT / Forense", summary: "Extracción y análisis de metadatos EXIF y coordenadas GPS de fotografías digitales para geolocalización forense." },
+            { num: 13, code: "Act.16", title: "La verdad en los bits: adquisición forense con FTK Imager.", html: "Act16.html", pdf: "CalvilloGalvanFabiola_ACT16.pdf", category: "forense", tag: "Informática Forense", summary: "Adquisición bit a bit de memoria USB Kingston, cálculo y verificación de hashes MD5/SHA-1 y cadena de custodia." },
+            { num: 15, code: "Act.18", title: "La investigación forense: la huella digital de un cibercriminal.", html: "Act18.html", pdf: "CalvilloGalvanFabiola-ACT18.pdf", category: "forense", tag: "Autopsy / Forense", summary: "Análisis forense en Autopsy 4.23.1 sobre la imagen RAW 'Hacking Case' (NIST CFREDS) vinculada al sospechoso Greg Schardt." },
+            { num: 16, code: "Act.19", title: "Los primeros minutos cuentan: adquisición forense en escenas del crimen digital.", html: "Act19.html", pdf: "CalvilloGalvanFabiola-ACT19.pdf", category: "forense", tag: "Respuesta a Incidentes", summary: "Recolección en caliente de evidencia volátil y semivolátil en Windows 11 mediante 20 comandos de CMD y PowerShell." },
+            { num: 17, code: "PR01", title: "De la teoría a la práctica: walkthrough en acción (guía y video).", html: "proyectoP1.html", pdf: "CalvilloGalvanFabiola_PR01.pdf", category: "proyectos", tag: "Proyecto Parcial 1", summary: "Walkthrough técnico documentado y en video demostrando reconocimiento, enumeración y explotación controlada." },
+            { num: 18, code: "PR03", title: "Operación narcos.", html: "PR03.html", pdf: "CalvilloGalvanFabiola_PR03.pdf", category: "proyectos", tag: "Proyecto Parcial 3", summary: "Investigación forense integral y reconstrucción de hechos digitales para el proyecto final del tercer parcial." }
         ];
 
+        const categoryStyles = {
+            general:   { badge: "bg-rose-50 text-rose-700 border-rose-200", bar: "from-rose-500 to-orange-500" },
+            traversal: { badge: "bg-amber-50 text-amber-700 border-amber-200", bar: "from-amber-500 to-yellow-500" },
+            forense:   { badge: "bg-emerald-50 text-emerald-700 border-emerald-200", bar: "from-emerald-500 to-teal-500" },
+            proyectos: { badge: "bg-purple-50 text-purple-700 border-purple-200", bar: "from-blue-600 to-purple-600" }
+        };
+
+        let favorites = new Set(JSON.parse(localStorage.getItem('cno4_favs') || '[]'));
         let currentFilter = 'all';
         let currentQuery = '';
-        let currentView = 'table';
+        let currentSort = 'num-asc';
+        let currentView = 'grid';
+        let onlyFavs = false;
 
-        const tableBody = document.getElementById('tableBody');
         const gridContainer = document.getElementById('gridContainer');
         const tableContainer = document.getElementById('tableContainer');
+        const tableBody = document.getElementById('tableBody');
         const emptyState = document.getElementById('emptyState');
         const resultsCount = document.getElementById('resultsCount');
-        const totalBadge = document.getElementById('totalBadge');
         const searchInput = document.getElementById('searchInput');
-        const resetBtn = document.getElementById('resetBtn');
-        const tableViewBtn = document.getElementById('tableViewBtn');
-        const gridViewBtn = document.getElementById('gridViewBtn');
+        const clearSearchBtn = document.getElementById('clearSearchBtn');
+        const sortSelect = document.getElementById('sortSelect');
+        const favFilterBtn = document.getElementById('favFilterBtn');
+        const favCount = document.getElementById('favCount');
 
-        totalBadge.textContent = `${items.length} Entregas disponibles`;
+        function saveFavs() {
+            localStorage.setItem('cno4_favs', JSON.stringify([...favorites]));
+            favCount.textContent = favorites.size;
+        }
 
-        function getFilteredItems() {
+        function toggleFav(code, e) {
+            if (e) e.stopPropagation();
+            if (favorites.has(code)) favorites.delete(code);
+            else favorites.add(code);
+            saveFavs();
+            render();
+        }
+
+        function updateStats() {
+            document.getElementById('statAll').textContent = items.length;
+            document.getElementById('heroTotalCount').textContent = `${items.length} entregas`;
+            document.getElementById('statGeneral').textContent = items.filter(i => i.category === 'general').length;
+            document.getElementById('statTraversal').textContent = items.filter(i => i.category === 'traversal').length;
+            document.getElementById('statForense').textContent = items.filter(i => i.category === 'forense').length;
+            document.getElementById('statProyectos').textContent = items.filter(i => i.category === 'proyectos').length;
+            favCount.textContent = favorites.size;
+        }
+
+        function syncFilterUI() {
+            document.querySelectorAll('.filter-pill').forEach(btn => {
+                btn.classList.toggle('active', btn.dataset.filter === currentFilter);
+            });
+            document.querySelectorAll('[data-stat-filter]').forEach(btn => {
+                btn.classList.toggle('active-stat', btn.dataset.statFilter === currentFilter);
+            });
+            favFilterBtn.classList.toggle('bg-amber-100', onlyFavs);
+            favFilterBtn.classList.toggle('border-amber-400', onlyFavs);
+            favFilterBtn.classList.toggle('text-amber-800', onlyFavs);
+        }
+
+        function getProcessedItems() {
             const q = currentQuery.trim().toLowerCase();
-            return items.filter(item => {
-                const matchesCategory = currentFilter === 'all' || item.category === currentFilter;
-                const matchesSearch = !q ||
+            let list = items.filter(item => {
+                const matchCat = currentFilter === 'all' || item.category === currentFilter;
+                const matchFav = !onlyFavs || favorites.has(item.code);
+                const matchQuery = !q ||
                     item.code.toLowerCase().includes(q) ||
                     item.title.toLowerCase().includes(q) ||
                     item.html.toLowerCase().includes(q) ||
-                    item.tag.toLowerCase().includes(q);
-                return matchesCategory && matchesSearch;
+                    item.tag.toLowerCase().includes(q) ||
+                    item.summary.toLowerCase().includes(q);
+                return matchCat && matchFav && matchQuery;
             });
+
+            if (currentSort === 'num-desc') list.sort((a, b) => b.num - a.num);
+            else if (currentSort === 'alpha') list.sort((a, b) => a.title.localeCompare(b.title, 'es'));
+            else list.sort((a, b) => a.num - b.num);
+
+            return list;
+        }
+
+        function openModal(code) {
+            const item = items.find(i => i.code === code);
+            if (!item) return;
+            const style = categoryStyles[item.category];
+            const badge = document.getElementById('modalBadge');
+            badge.className = `inline-block px-3 py-1 rounded-lg text-xs font-extrabold uppercase tracking-wider border ${style.badge}`;
+            badge.textContent = `${item.code} · ${item.tag}`;
+            document.getElementById('modalTitle').textContent = item.title;
+            document.getElementById('modalSummary').textContent = item.summary;
+            document.getElementById('modalHtmlName').textContent = item.html;
+            document.getElementById('modalPdfName').textContent = item.pdf;
+            document.getElementById('modalHtmlLink').href = item.html;
+            document.getElementById('modalPdfLink').href = item.pdf;
+            document.getElementById('previewModal').classList.remove('hidden');
         }
 
         function render() {
-            const filtered = getFilteredItems();
-            resultsCount.textContent = `Mostrando ${filtered.length} de ${items.length}`;
+            syncFilterUI();
+            const list = getProcessedItems();
+            resultsCount.textContent = `Mostrando ${list.length} de ${items.length}`;
+            clearSearchBtn.classList.toggle('hidden', currentQuery.length === 0);
 
-            if (filtered.length === 0) {
-                tableContainer.classList.add('hidden');
+            if (list.length === 0) {
                 gridContainer.classList.add('hidden');
+                tableContainer.classList.add('hidden');
                 emptyState.classList.remove('hidden');
                 return;
             }
 
             emptyState.classList.add('hidden');
 
-            if (currentView === 'table') {
-                tableContainer.classList.remove('hidden');
+            if (currentView === 'grid') {
+                tableContainer.classList.add('hidden');
+                gridContainer.classList.remove('hidden');
+                gridContainer.innerHTML = list.map(item => {
+                    const style = categoryStyles[item.category];
+                    const isFav = favorites.has(item.code);
+                    return `
+                        <article class="item-card p-6 flex flex-col justify-between space-y-5 animate-fade-up">
+                            <div class="h-1.5 w-full bg-gradient-to-r ${style.bar} absolute top-0 left-0"></div>
+                            <div class="space-y-3 pt-1">
+                                <div class="flex items-center justify-between gap-2">
+                                    <div class="flex items-center gap-2">
+                                        <span class="px-2.5 py-1 text-xs font-extrabold rounded-lg border ${style.badge}">${item.code}</span>
+                                        <span class="text-[11px] font-semibold text-slate-400">#${item.num} · ${item.tag}</span>
+                                    </div>
+                                    <button onclick="toggleFav('${item.code}', event)" title="Marcar favorito" class="text-lg leading-none transition ${isFav ? 'text-amber-400 scale-110' : 'text-slate-300 hover:text-amber-400'}">
+                                        ★
+                                    </button>
+                                </div>
+                                <h3 class="text-base font-bold text-slate-900 leading-snug">${item.title}</h3>
+                                <p class="text-xs text-slate-500 leading-relaxed line-clamp-2">${item.summary}</p>
+                            </div>
+                            <div class="pt-3 border-t border-slate-100 flex items-center gap-2">
+                                <a href="${item.html}" target="_blank" rel="noopener noreferrer" class="flex-1 text-center py-2.5 px-3 bg-slate-900 hover:bg-blue-600 text-white text-xs font-bold rounded-xl transition">
+                                    ${item.html} ↗
+                                </a>
+                                <a href="${item.pdf}" target="_blank" rel="noopener noreferrer" class="py-2.5 px-3 bg-blue-50 hover:bg-blue-100 text-blue-700 text-xs font-bold rounded-xl transition">
+                                    PDF
+                                </a>
+                                <button onclick="openModal('${item.code}')" title="Vista previa" class="py-2.5 px-3 bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold rounded-xl transition">
+                                    👁
+                                </button>
+                            </div>
+                        </article>
+                    `;
+                }).join('');
+            } else {
                 gridContainer.classList.add('hidden');
-
-                tableBody.innerHTML = filtered.map(item => {
-                    const codeColor = item.category === 'proyectos' ? 'text-indigo-700' : 'text-blue-700';
+                tableContainer.classList.remove('hidden');
+                tableBody.innerHTML = list.map(item => {
+                    const style = categoryStyles[item.category];
+                    const isFav = favorites.has(item.code);
                     return `
                         <tr class="hover:bg-blue-50/40 transition">
-                            <td class="p-3.5 font-semibold text-gray-400">${item.num}</td>
-                            <td class="p-3.5 font-bold ${codeColor} whitespace-nowrap">${item.code}</td>
                             <td class="p-3.5">
-                                <span class="font-medium text-gray-800">${item.title}</span>
-                                <span class="ml-2 inline-block px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider rounded bg-gray-100 text-gray-500">${item.tag}</span>
+                                <button onclick="toggleFav('${item.code}', event)" class="text-base ${isFav ? 'text-amber-400' : 'text-slate-300 hover:text-amber-400'}">★</button>
+                            </td>
+                            <td class="p-3.5 font-semibold text-slate-400">${item.num}</td>
+                            <td class="p-3.5 whitespace-nowrap">
+                                <span class="px-2.5 py-1 text-xs font-extrabold rounded-lg border ${style.badge}">${item.code}</span>
+                            </td>
+                            <td class="p-3.5">
+                                <button onclick="openModal('${item.code}')" class="text-left font-semibold text-slate-800 hover:text-blue-600 transition">
+                                    ${item.title}
+                                </button>
+                                <span class="ml-2 inline-block px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider rounded bg-slate-100 text-slate-500">${item.tag}</span>
                             </td>
                             <td class="p-3.5 text-center">
-                                <a href="${item.html}" target="_blank" rel="noopener noreferrer" class="inline-block px-3.5 py-1.5 bg-gray-900 hover:bg-blue-600 text-white text-xs font-bold rounded-lg transition">${item.html}</a>
+                                <a href="${item.html}" target="_blank" rel="noopener noreferrer" class="inline-block px-3.5 py-1.5 bg-slate-900 hover:bg-blue-600 text-white text-xs font-bold rounded-lg transition">${item.html}</a>
                             </td>
                             <td class="p-3.5 text-center">
                                 <a href="${item.pdf}" target="_blank" rel="noopener noreferrer" class="inline-block px-3 py-1.5 bg-blue-50 hover:bg-blue-100 text-blue-700 text-xs font-bold rounded-lg transition">Descargar PDF</a>
@@ -300,83 +528,73 @@
                         </tr>
                     `;
                 }).join('');
-            } else {
-                tableContainer.classList.add('hidden');
-                gridContainer.classList.remove('hidden');
-                gridContainer.classList.add('grid');
-
-                gridContainer.innerHTML = filtered.map(item => {
-                    const badgeStyle = item.category === 'proyectos'
-                        ? 'bg-indigo-50 text-indigo-700'
-                        : 'bg-blue-50 text-blue-700';
-                    return `
-                        <div class="p-5 rounded-2xl border border-gray-200 bg-white hover:border-blue-400 hover:shadow-md transition flex flex-col justify-between space-y-4">
-                            <div class="space-y-2.5">
-                                <div class="flex items-center justify-between gap-2">
-                                    <span class="px-2.5 py-1 text-xs font-extrabold rounded-lg ${badgeStyle}">${item.code}</span>
-                                    <span class="text-[11px] font-semibold text-gray-400">#${item.num} · ${item.tag}</span>
-                                </div>
-                                <h3 class="text-sm font-bold text-gray-900 leading-snug">${item.title}</h3>
-                            </div>
-                            <div class="pt-3 border-t border-gray-100 flex items-center gap-2">
-                                <a href="${item.html}" target="_blank" rel="noopener noreferrer" class="flex-1 text-center px-3 py-2 bg-gray-900 hover:bg-blue-600 text-white text-xs font-bold rounded-xl transition">
-                                    Abrir ${item.html}
-                                </a>
-                                <a href="${item.pdf}" target="_blank" rel="noopener noreferrer" class="px-3 py-2 bg-blue-50 hover:bg-blue-100 text-blue-700 text-xs font-bold rounded-xl transition">
-                                    PDF
-                                </a>
-                            </div>
-                        </div>
-                    `;
-                }).join('');
             }
         }
 
-        searchInput.addEventListener('input', (e) => {
-            currentQuery = e.target.value;
-            render();
-        });
+        // Eventos
+        searchInput.addEventListener('input', e => { currentQuery = e.target.value; render(); });
+        clearSearchBtn.addEventListener('click', () => { currentQuery = ''; searchInput.value = ''; render(); searchInput.focus(); });
+        sortSelect.addEventListener('change', e => { currentSort = e.target.value; render(); });
+        favFilterBtn.addEventListener('click', () => { onlyFavs = !onlyFavs; render(); });
 
-        document.querySelectorAll('.filter-btn').forEach(btn => {
+        document.querySelectorAll('.filter-pill, [data-stat-filter]').forEach(btn => {
             btn.addEventListener('click', () => {
-                document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
-                btn.classList.add('active');
-                currentFilter = btn.dataset.filter;
+                currentFilter = btn.dataset.filter || btn.dataset.statFilter;
+                onlyFavs = false;
                 render();
             });
         });
 
-        resetBtn.addEventListener('click', () => {
+        function resetAll() {
             currentFilter = 'all';
             currentQuery = '';
+            currentSort = 'num-asc';
+            onlyFavs = false;
             searchInput.value = '';
-            document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
-            document.querySelector('.filter-btn[data-filter="all"]').classList.add('active');
+            sortSelect.value = 'num-asc';
             render();
-        });
+        }
 
-        tableViewBtn.addEventListener('click', () => {
-            currentView = 'table';
-            tableViewBtn.classList.add('active');
-            gridViewBtn.classList.remove('active');
-            render();
-        });
+        document.getElementById('resetAllBtn').addEventListener('click', resetAll);
+        document.getElementById('emptyResetBtn').addEventListener('click', resetAll);
 
-        gridViewBtn.addEventListener('click', () => {
+        document.getElementById('gridViewBtn').addEventListener('click', () => {
             currentView = 'grid';
-            gridViewBtn.classList.add('active');
-            tableViewBtn.classList.remove('active');
+            document.getElementById('gridViewBtn').classList.add('active');
+            document.getElementById('tableViewBtn').classList.remove('active');
             render();
         });
 
+        document.getElementById('tableViewBtn').addEventListener('click', () => {
+            currentView = 'table';
+            document.getElementById('tableViewBtn').classList.add('active');
+            document.getElementById('gridViewBtn').classList.remove('active');
+            render();
+        });
+
+        // Modal
+        const previewModal = document.getElementById('previewModal');
+        document.getElementById('closeModalBtn').addEventListener('click', () => previewModal.classList.add('hidden'));
+        previewModal.addEventListener('click', e => { if (e.target === previewModal) previewModal.classList.add('hidden'); });
+
+        // Atajos de teclado (/ para buscar, Esc para cerrar modal)
+        document.addEventListener('keydown', e => {
+            if (e.key === '/' && document.activeElement !== searchInput) {
+                e.preventDefault();
+                searchInput.focus();
+            } else if (e.key === 'Escape') {
+                previewModal.classList.add('hidden');
+            }
+        });
+
+        // Menú móvil
         const menuBtn = document.getElementById('menuBtn');
         const mobileMenu = document.getElementById('mobileMenu');
         if (menuBtn && mobileMenu) {
-            menuBtn.addEventListener('click', () => {
-                mobileMenu.classList.toggle('hidden');
-            });
+            menuBtn.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
         }
 
+        updateStats();
         render();
     </script>
 
