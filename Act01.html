@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Actividad 01 – Informe Ejecutivo Equifax 2017 | Portafolio CNO IV</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: #f8fafc;
+            color: #1f2937;
+        }
+        .main-card {
+            background: linear-gradient(135deg, rgba(37, 99, 235, 0.05) 0%, rgba(147, 51, 234, 0.05) 50%, rgba(239, 68, 68, 0.05) 100%);
+            border-radius: 2rem;
+            border: 1px solid rgba(229, 231, 235, 0.8);
+            box-shadow: 0 10px 30px -5px rgba(0, 0, 0, 0.03);
+        }
+        .content-card {
+            background: #ffffff;
+            border-radius: 1rem;
+            border: 1px solid #e5e7eb;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .content-card:hover {
+            border-color: #3b82f6;
+            transform: translateY(-2px);
+            box-shadow: 0 15px 30px -10px rgba(59, 130, 246, 0.1);
+        }
+    </style>
+</head>
+<body class="selection:bg-blue-600 selection:text-white">
+
+    <!-- BARRA SUPERIOR ROJA -->
+    <div class="bg-red-600 text-white text-center py-2 text-xs font-semibold tracking-wider uppercase shadow-md">
+        🚀 PORTAFOLIO ACADÉMICO OFICIAL – CICLO OTOÑO 2026
+    </div>
+
+    <!-- MENÚ DE NAVEGACIÓN -->
+    <nav class="bg-white/90 backdrop-blur-md border-b border-gray-100 sticky top-0 z-50 px-6 py-4 shadow-sm">
+        <div class="container mx-auto flex justify-between items-center max-w-7xl">
+            <div class="flex items-center gap-4">
+                <img src="UPSLP_LOGO.png" alt="Logo UPSLP" class="h-8 md:h-10 w-auto object-contain">
+                <span class="text-xs md:text-sm font-bold tracking-tight text-gray-900 uppercase">
+                    PORTAFOLIO<span class="text-blue-600">.</span>CNO IV
+                </span>
+            </div>
+            <button id="menuBtn" class="md:hidden text-gray-600 hover:text-gray-900 focus:outline-none p-1">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                </svg>
+            </button>
+            <div class="hidden md:flex space-x-7 text-xs font-semibold tracking-wider text-gray-600 uppercase">
+                <a href="index.html" class="hover:text-blue-600 transition">Inicio</a>
+                <a href="parcial1.html" class="text-blue-600 font-bold transition">Parcial 1</a>
+                <a href="parcial2.html" class="hover:text-blue-600 transition">Parcial 2</a>
+                <a href="parcial3.html" class="hover:text-blue-600 transition">Parcial 3</a>
+                <a href="roadtohalloffame.html" class="hover:text-blue-600 transition">Road to Hall of Fame</a>
+                <a href="proyectos.html" class="hover:text-blue-600 transition">Proyectos</a>
+                <a href="index.html#contacto" class="hover:text-blue-600 transition">Contacto</a>
+            </div>
+        </div>
+        <div id="mobileMenu" class="hidden md:hidden mt-4 pt-4 border-t border-gray-100 flex flex-col space-y-3 text-xs font-semibold tracking-wider text-gray-600 uppercase">
+            <a href="index.html" class="hover:text-blue-600 transition py-1">Inicio</a>
+            <a href="parcial1.html" class="text-blue-600 font-bold transition py-1">Parcial 1</a>
+            <a href="parcial2.html" class="hover:text-blue-600 transition py-1">Parcial 2</a>
+            <a href="parcial3.html" class="hover:text-blue-600 transition py-1">Parcial 3</a>
+            <a href="roadtohalloffame.html" class="hover:text-blue-600 transition py-1">Road to Hall of Fame</a>
+            <a href="proyectos.html" class="hover:text-blue-600 transition py-1">Proyectos</a>
+            <a href="index.html#contacto" class="hover:text-blue-600 transition py-1">Contacto</a>
+        </div>
+    </nav>
+
+    <!-- ENCABEZADO -->
+    <header class="container mx-auto px-6 py-12 max-w-6xl">
+        <div class="main-card p-8 md:p-14 flex flex-col lg:flex-row justify-between items-start lg:items-center gap-8">
+            <div class="space-y-5 max-w-2xl">
+                <div class="flex flex-wrap items-center gap-2">
+                    <span class="inline-block px-3.5 py-1.5 bg-blue-600 text-white text-[11px] font-extrabold uppercase tracking-widest rounded-full shadow-sm">
+                        Actividad 01 – Equipo 4
+                    </span>
+                    <span class="inline-block px-3.5 py-1.5 bg-white text-gray-700 border border-gray-200 text-[11px] font-bold uppercase tracking-wider rounded-full">
+                        14 de agosto del 2026
+                    </span>
+                </div>
+                <h1 class="text-3xl sm:text-4xl font-extrabold text-gray-900 tracking-tight leading-tight">
+                    Informe Ejecutivo sobre el Incidente de Hackeo a Equifax - 2017
+                </h1>
+                <p class="text-gray-600 text-sm md:text-base font-light leading-relaxed">
+                    Análisis de impacto, respuesta institucional y respuesta posterior al incidente. Universidad Politécnica de San Luis Potosí.
+                </p>
+                <div class="pt-2 flex flex-wrap gap-3">
+                    <a href="Equipo4-act01.pdf" download="Equipo4-act01.pdf" target="_blank" class="inline-flex items-center gap-2 px-5 py-3 bg-gray-900 hover:bg-blue-600 text-white text-xs font-bold uppercase tracking-wider rounded-xl transition shadow-sm">
+                        📄 Descargar Informe Original (PDF)
+                    </a>
+                    <a href="parcial1.html" class="inline-flex items-center gap-2 px-5 py-3 bg-white hover:bg-gray-100 text-gray-700 border border-gray-200 text-xs font-bold uppercase tracking-wider rounded-xl transition">
+                        ← Volver a Parcial 1
+                    </a>
+                </div>
+            </div>
+
+            <div class="bg-white p-6 rounded-3xl border border-gray-100 shadow-md w-full lg:w-80 flex-shrink-0 space-y-3">
+                <div>
+                    <span class="text-[11px] font-bold uppercase tracking-wider text-gray-400">Docente</span>
+                    <p class="font-bold text-gray-900 text-sm mt-0.5">Mtro. Servando López Contreras</p>
+                </div>
+                <div class="pt-3 border-t border-gray-100">
+                    <span class="text-[11px] font-bold uppercase tracking-wider text-gray-400 block mb-1.5">Equipo 4</span>
+                    <ul class="text-xs text-gray-700 space-y-1">
+                        <li><strong class="text-blue-600">181850</strong> Manuel Eduardo Hernández Gaytan</li>
+                        <li><strong class="text-blue-600">182455</strong> Fabiola Calvillo Galván</li>
+                        <li><strong class="text-blue-600">181629</strong> José Carlos Ojeda Camacho</li>
+                        <li><strong class="text-blue-600">184286</strong> Rodríguez Jiménez Quetzal Olin</li>
+                        <li><strong class="text-blue-600">181512</strong> Jorge Abraham Castelo Curioca</li>
+                        <li><strong class="text-blue-600">181583</strong> Angel Aaron Acuña Quezada</li>
+                        <li><strong class="text-blue-600">183511</strong> David Campos Morado</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- CONTENIDO PRINCIPAL -->
+    <main class="container mx-auto px-6 pb-20 max-w-6xl space-y-8">
+
+        <!-- ÍNDICE / NAVEGACIÓN INTERNA -->
+        <div class="content-card p-6 shadow-sm">
+            <h2 class="text-xs font-extrabold uppercase tracking-wider text-gray-400 mb-4">Tabla de contenidos</h2>
+            <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-2.5 text-xs font-semibold">
+                <a href="#introduccion" class="px-3 py-2 rounded-xl bg-gray-50 hover:bg-blue-50 hover:text-blue-700 text-gray-700 transition">1. Introducción</a>
+                <a href="#informe-grupal" class="px-3 py-2 rounded-xl bg-gray-50 hover:bg-blue-50 hover:text-blue-700 text-gray-700 transition">2. Informe grupal</a>
+                <a href="#contexto" class="px-3 py-2 rounded-xl bg-gray-50 hover:bg-blue-50 hover:text-blue-700 text-gray-700 transition">3. Contexto general</a>
+                <a href="#tablas-tecnicas" class="px-3 py-2 rounded-xl bg-gray-50 hover:bg-blue-50 hover:text-blue-700 text-gray-700 transition">4. Tabla técnica</a>
+                <a href="#modelo-cia" class="px-3 py-2 rounded-xl bg-gray-50 hover:bg-blue-50 hover:text-blue-700 text-gray-700 transition">5. Impacto (CIA)</a>
+                <a href="#costos" class="px-3 py-2 rounded-xl bg-gray-50 hover:bg-blue-50 hover:text-blue-700 text-gray-700 transition">6. Cálculo de costos</a>
+                <a href="#lecciones" class="px-3 py-2 rounded-xl bg-gray-50 hover:bg-blue-50 hover:text-blue-700 text-gray-700 transition">7. Lecciones y rec.</a>
+                <a href="#conclusiones" class="px-3 py-2 rounded-xl bg-gray-50 hover:bg-blue-50 hover:text-blue-700 text-gray-700 transition">8. Conclusiones</a>
+                <a href="#fuentes" class="px-3 py-2 rounded-xl bg-gray-50 hover:bg-blue-50 hover:text-blue-700 text-gray-700 transition col-span-2 sm:col-span-1">9. Fuentes</a>
+            </div>
+        </div>
+
+        <!-- 1. INTRODUCCIÓN -->
+        <section id="introduccion" class="content-card p-8 shadow-sm space-y-4">
+            <div class="flex items-center gap-3">
+                <span class="px-3 py-1 bg-blue-50 text-blue-700 text-xs font-extrabold uppercase tracking-wider rounded-lg">Sección 01</span>
+                <h2 class="text-2xl font-extrabold text-gray-900 tracking-tight">Introducción</h2>
+            </div>
+            <p class="text-gray-600 text-sm leading-relaxed">
+                Durante la investigación realizada en torno al incidente de seguridad ocurrido en julio de 2017, se identificó que atacantes lograron acceso no autorizado al portal de disputas en línea de Equifax. Este portal almacenaba documentos sensibles utilizados para resolver reclamaciones de consumidores, lo que permitió a los intrusos obtener información personal de aproximadamente <strong>145.5 millones de personas</strong>.
+            </p>
+            <p class="text-gray-600 text-sm leading-relaxed">
+                El análisis interno de la compañía reveló cuatro factores críticos que facilitaron el ataque: deficiencias en la identificación y detección de amenazas, falta de segmentación en el acceso a las bases de datos y debilidades en la gobernanza de datos. A partir de estos hallazgos, Equifax implementó medidas de mitigación, reforzó sus protocolos de seguridad y emprendió acciones para notificar a los individuos afectados.
+            </p>
+            <p class="text-gray-600 text-sm leading-relaxed">
+                Este informe presenta un resumen ejecutivo del incidente, sus impactos y el análisis posterior al ataque, con el objetivo de ofrecer a la alta dirección una visión clara y estratégica sobre los riesgos y las medidas de prevención necesarias para proteger la información crítica de la organización.
+            </p>
+        </section>
+
+        <!-- 2. INFORME GRUPAL -->
+        <section id="informe-grupal" class="content-card p-8 shadow-sm space-y-6">
+            <div class="flex items-center gap-3">
+                <span class="px-3 py-1 bg-purple-50 text-purple-700 text-xs font-extrabold uppercase tracking-wider rounded-lg">Sección 02</span>
+                <h2 class="text-2xl font-extrabold text-gray-900 tracking-tight">Informe grupal</h2>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-6">
+                <div class="p-6 rounded-2xl bg-gray-50 border border-gray-100 space-y-3">
+                    <h3 class="text-base font-bold text-gray-900">Vector de entrada</h3>
+                    <p class="text-gray-600 text-sm leading-relaxed">
+                        El ingreso de los atacantes fue debido a la vulnerabilidad del exploit dando como resultado acceso mediante este.
+                    </p>
+                    <p class="text-gray-600 text-sm leading-relaxed">
+                        Según el reporte expuesto por Kaspersky los atacantes aprovecharon el exploit <strong>CVE-017-5638</strong> (CVE-2017-5638) de la página web Apache siendo la forma principal del ataque dando como resultado que se mantuvieron dentro del sistema por varios días así mismo infiltrándose de manera cautelosa para evitar ser descubiertos, Esposito (2017).
+                    </p>
+                </div>
+
+                <div class="p-6 rounded-2xl bg-blue-50/50 border border-blue-100 space-y-3">
+                    <h3 class="text-base font-bold text-gray-900">Hallazgos forenses (Mandiant)</h3>
+                    <p class="text-gray-600 text-sm leading-relaxed">
+                        El resultado de Mandiant revela que <strong>143 millones de clientes en Estados Unidos</strong> fueron afectados; entre los datos se encuentran nombres, números de seguro social, fechas de nacimiento y aproximadamente <strong>209,000 números de tarjeta de crédito</strong>.
+                    </p>
+                    <p class="text-gray-600 text-xs text-gray-500">
+                        Equifax. (2017). Equifax Cybersecurity Incident. Recuperado de <a href="https://www.equifaxsecurity2017.com/" target="_blank" class="text-blue-600 underline">https://www.equifaxsecurity2017.com/</a>
+                    </p>
+                </div>
+            </div>
+
+            <!-- DURACIÓN DEL INCIDENTE -->
+            <div class="space-y-4 pt-2">
+                <h3 class="text-lg font-bold text-gray-900">Duración del incidente</h3>
+                <div class="grid md:grid-cols-4 gap-4">
+                    <div class="p-4 rounded-2xl border border-gray-200 bg-white">
+                        <span class="text-xs font-extrabold text-red-600 uppercase">8 Marzo 2017</span>
+                        <p class="text-xs text-gray-600 mt-1.5 leading-relaxed">US-CERT notificó al público sobre una vulnerabilidad crítica (~5 meses antes de la detección).</p>
+                    </div>
+                    <div class="p-4 rounded-2xl border border-gray-200 bg-white">
+                        <span class="text-xs font-extrabold text-blue-600 uppercase">13 Mayo 2017</span>
+                        <p class="text-xs text-gray-600 mt-1.5 leading-relaxed">Los atacantes acceden de forma no autorizada a través de una vulnerabilidad en el servicio web (ACIS y otros sistemas).</p>
+                    </div>
+                    <div class="p-4 rounded-2xl border border-gray-200 bg-white">
+                        <span class="text-xs font-extrabold text-purple-600 uppercase">29 - 30 Julio 2017</span>
+                        <p class="text-xs text-gray-600 mt-1.5 leading-relaxed">Tras 76 días, el equipo de seguridad detecta actividad sospechosa, saca de la red la aplicación web, la parcha y la restablece. El <strong>2 de agosto de 2017</strong> contratan a Mandiant.</p>
+                    </div>
+                    <div class="p-4 rounded-2xl border border-gray-200 bg-white">
+                        <span class="text-xs font-extrabold text-emerald-600 uppercase">7 Septiembre 2017</span>
+                        <p class="text-xs text-gray-600 mt-1.5 leading-relaxed">Tras 40 días desde la detección, Equifax anuncia públicamente el incidente y habilita herramientas para verificar datos comprometidos.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. CONTEXTO GENERAL DEL ATAQUE -->
+        <section id="contexto" class="content-card p-8 shadow-sm space-y-4">
+            <div class="flex items-center gap-3">
+                <span class="px-3 py-1 bg-indigo-50 text-indigo-700 text-xs font-extrabold uppercase tracking-wider rounded-lg">Sección 03</span>
+                <h2 class="text-2xl font-extrabold text-gray-900 tracking-tight">Contexto general del ataque</h2>
+            </div>
+            <p class="text-gray-600 text-sm leading-relaxed">
+                El ataque ocurrió en el año 2017, en Estados Unidos de América y la entidad afectada fue la empresa multinacional <strong>EQUIFAX</strong>. En cuanto a sus condiciones de ciberseguridad previas, esta empresa ya presentaba varios problemas serios en materia de ciberseguridad. Tenía fallas estructurales que hicieron el ataque posible.
+            </p>
+            <ul class="space-y-2 text-sm text-gray-700 list-disc list-inside bg-gray-50 p-5 rounded-2xl border border-gray-100">
+                <li><strong>Mala gestión de parches:</strong> el fallo por el que los atacantes aprovecharon ya tenía solución disponible meses atrás, pero no se aplicó a tiempo.</li>
+                <li><strong>Poca preparación para notificar el incumplimiento:</strong> esto provocó que se tardaran meses en informar a los afectados una vez descubierto el ataque.</li>
+                <li><strong>Políticas de seguridad de la información débiles:</strong> no se aplicaban de forma consistente.</li>
+            </ul>
+        </section>
+
+        <!-- 4. TABLA TÉCNICA DEL ATAQUE -->
+        <section id="tablas-tecnicas" class="content-card p-8 shadow-sm space-y-5">
+            <div class="flex items-center gap-3">
+                <span class="px-3 py-1 bg-blue-50 text-blue-700 text-xs font-extrabold uppercase tracking-wider rounded-lg">Sección 04</span>
+                <h2 class="text-2xl font-extrabold text-gray-900 tracking-tight">Tablas técnicas y de costos — Tabla técnica del ataque</h2>
+            </div>
+
+            <div class="overflow-x-auto rounded-2xl border border-gray-200">
+                <table class="w-full text-left border-collapse text-sm">
+                    <thead>
+                        <tr class="bg-gray-900 text-white text-xs uppercase tracking-wider">
+                            <th class="py-3.5 px-4 font-bold">Elemento</th>
+                            <th class="py-3.5 px-4 font-bold">Descripción</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-gray-200 text-gray-700">
+                        <tr class="hover:bg-gray-50">
+                            <td class="py-3.5 px-4 font-bold text-gray-900">Tipo de ataque</td>
+                            <td class="py-3.5 px-4">Databreach</td>
+                        </tr>
+                        <tr class="hover:bg-gray-50">
+                            <td class="py-3.5 px-4 font-bold text-gray-900">Actor o grupo atacante</td>
+                            <td class="py-3.5 px-4">Miembros del Ejército Popular de Liberación de China</td>
+                        </tr>
+                        <tr class="hover:bg-gray-50">
+                            <td class="py-3.5 px-4 font-bold text-gray-900">Vector de entrada</td>
+                            <td class="py-3.5 px-4">Solicitudes HTTP malintencionadas al servicio ACIS.</td>
+                        </tr>
+                        <tr class="hover:bg-gray-50">
+                            <td class="py-3.5 px-4 font-bold text-gray-900">Vulnerabilidad explotada</td>
+                            <td class="py-3.5 px-4"><strong>CVE-2017-5638</strong> - Gestión de excepciones y generación de mensajes de error incorrectas por parte del analizador Jakarta Multipart en Apache Struts 2.</td>
+                        </tr>
+                        <tr class="hover:bg-gray-50">
+                            <td class="py-3.5 px-4 font-bold text-gray-900">Etapas del ataque (MITRE ATT&amp;CK)</td>
+                            <td class="py-3.5 px-4">
+                                <ol class="list-decimal list-inside space-y-1">
+                                    <li>Irrumpieron en el sistema conforme a la explotación de la falla de Apache Struts.</li>
+                                    <li>Ejecutaron comandos remotos vía servidor web.</li>
+                                    <li>Realizaron una exploración exhaustiva en la red interna para la identificación de base de datos de texto plano persistiendo en el sistema hasta el descubrimiento.</li>
+                                    <li>Accedieron a otros servidores relacionados con las credenciales comprometidas extraídas durante su exploración en el sistema.</li>
+                                    <li>Recopilaron datos sensibles de clientes en ráfagas de consultas para evitar sospechas.</li>
+                                </ol>
+                            </td>
+                        </tr>
+                        <tr class="hover:bg-gray-50">
+                            <td class="py-3.5 px-4 font-bold text-gray-900">Sistemas o servicios comprometidos</td>
+                            <td class="py-3.5 px-4">El servicio de Automated Consumer Interview System (ACIS), 51 bases de datos con información de identificación personal y el framework web de Apache Struts2.</td>
+                        </tr>
+                        <tr class="hover:bg-gray-50">
+                            <td class="py-3.5 px-4 font-bold text-gray-900">Duración del incidente</td>
+                            <td class="py-3.5 px-4">76 días de exfiltración no detectada, iniciado el 13 de mayo del 2017 y culminando el 7 de septiembre del 2017.</td>
+                        </tr>
+                        <tr class="hover:bg-gray-50">
+                            <td class="py-3.5 px-4 font-bold text-gray-900">Mecanismos de detección y respuestas</td>
+                            <td class="py-3.5 px-4">
+                                <ol class="list-decimal list-inside space-y-1">
+                                    <li>La detección de la infiltración se debe a una actualización del certificado SSL que había expirado 9 meses antes del ataque.</li>
+                                    <li>Aislamiento y desconexión de la aplicación ACIS.</li>
+                                    <li>Mandiant fue contratada el 2 de agosto de 2017 por la firma de abogados de Equifax para dirigir la investigación forense independiente tras el descubrimiento de la brecha.</li>
+                                    <li>Equifax implementó nuevos procesos para gestionar la identificación y solución de vulnerabilidades.</li>
+                                    <li>Desarrolló nuevas políticas de protección de datos e implementó nuevas herramientas de monitoreo de tráfico de red.</li>
+                                    <li>Implementó un nuevo marco de controles de seguridad y controles más estrictos para el acceso a sistemas, aplicaciones y redes específicos.</li>
+                                </ol>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- 5. EVALUACIÓN DEL IMPACTO (MODELO CIA) -->
+        <section id="modelo-cia" class="content-card p-8 shadow-sm space-y-5">
+            <div class="flex items-center gap-3">
+                <span class="px-3 py-1 bg-emerald-50 text-emerald-700 text-xs font-extrabold uppercase tracking-wider rounded-lg">Sección 05</span>
+                <h2 class="text-2xl font-extrabold text-gray-900 tracking-tight">Evaluación del impacto (Modelo CIA)</h2>
+            </div>
+
+            <div class="overflow-x-auto rounded-2xl border border-gray-200">
+                <table class="w-full text-left border-collapse text-sm">
+                    <thead>
+                        <tr class="bg-gray-900 text-white text-xs uppercase tracking-wider">
+                            <th class="py-3.5 px-4 font-bold">Principio</th>
+                            <th class="py-3.5 px-4 font-bold">Descripción del impacto</th>
+                            <th class="py-3.5 px-4 font-bold">Evidencia del caso</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-gray-200 text-gray-700">
+                        <tr class="hover:bg-gray-50">
+                            <td class="py-3.5 px-4 font-bold text-blue-700">Confidencialidad</td>
+                            <td class="py-3.5 px-4">
+                                El databreach contenía información de identificación personal como nombres, números de seguro social, fechas de nacimiento, direcciones y, en algunos casos, números de licencia de conducir. Se exfiltró información de 3 bases de datos relacionadas al servicio ACIS, además de otras 48 sin relación.
+                            </td>
+                            <td class="py-3.5 px-4">
+                                GAO-18-559, DATA PROTECTION: Actions Taken by Equifax and Federal Agencies in Response to the 2017 Breach (<a href="https://www.gao.gov/assets/gao-18-559.pdf" target="_blank" class="text-blue-600 underline break-all">https://www.gao.gov/assets/gao-18-559.pdf</a>)
+                            </td>
+                        </tr>
+                        <tr class="hover:bg-gray-50">
+                            <td class="py-3.5 px-4 font-bold text-purple-700">Integridad</td>
+                            <td class="py-3.5 px-4">Se vulneró el servicio Automated Consumer Interview System (ACIS).</td>
+                            <td class="py-3.5 px-4">GAO-18-559, DATA PROTECTION: Actions Taken by Equifax and Federal Agencies in Response to the 2017 Breach</td>
+                        </tr>
+                        <tr class="hover:bg-gray-50">
+                            <td class="py-3.5 px-4 font-bold text-red-700">Disponibilidad</td>
+                            <td class="py-3.5 px-4">Se interrumpió el servicio Automated Consumer Interview System (ACIS) por parte de la empresa después del incidente.</td>
+                            <td class="py-3.5 px-4">GAO-18-559, DATA PROTECTION: Actions Taken by Equifax and Federal Agencies in Response to the 2017 Breach</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- 6. CÁLCULO DEL COSTO TOTAL DEL CIBER ATAQUE -->
+        <section id="costos" class="content-card p-8 shadow-sm space-y-5">
+            <div class="flex items-center gap-3">
+                <span class="px-3 py-1 bg-red-50 text-red-700 text-xs font-extrabold uppercase tracking-wider rounded-lg">Sección 06</span>
+                <h2 class="text-2xl font-extrabold text-gray-900 tracking-tight">Cálculo del costo total del ciber ataque</h2>
+            </div>
+
+            <div class="overflow-x-auto rounded-2xl border border-gray-200">
+                <table class="w-full text-left border-collapse text-sm">
+                    <thead>
+                        <tr class="bg-gray-900 text-white text-xs uppercase tracking-wider">
+                            <th class="py-3.5 px-4 font-bold">Tipo de costo</th>
+                            <th class="py-3.5 px-4 font-bold">Descripción</th>
+                            <th class="py-3.5 px-4 font-bold">Estimación (MXN)</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-gray-200 text-gray-700">
+                        <tr class="hover:bg-gray-50">
+                            <td class="py-3.5 px-4 font-bold text-gray-900">Pérdidas operativas</td>
+                            <td class="py-3.5 px-4">
+                                Se tuvo que desconectar el portal de disputas en línea, este canal era una operación importante de su proceso de atención al cliente. Al ceder el control de la red a Mandiant para el análisis forense, se tuvo que parar toda operación tecnológica interna. La renuncia forzada de Richard Smith (CEO), el CIO y el CSO afectó la estructura de la empresa, se pagaron honorarios y pensión.
+                            </td>
+                            <td class="py-3.5 px-4 font-semibold whitespace-nowrap">1,504 millones de pesos mexicanos</td>
+                        </tr>
+                        <tr class="hover:bg-gray-50">
+                            <td class="py-3.5 px-4 font-bold text-gray-900">Daños reputacionales</td>
+                            <td class="py-3.5 px-4">
+                                Las acciones de Equifax siguieron bajando hasta tocar un mínimo de 92,98 dólares, lo que supuso la pérdida del 34% del valor de mercado de 17.500 millones de dólares de la compañía.
+                            </td>
+                            <td class="py-3.5 px-4 font-semibold whitespace-nowrap">94,000 millones de pesos mexicanos</td>
+                        </tr>
+                        <tr class="hover:bg-gray-50">
+                            <td class="py-3.5 px-4 font-bold text-gray-900">Costos técnicos</td>
+                            <td class="py-3.5 px-4">
+                                Honorarios de firmas externas de ciberseguridad/forense (Mandiant), contratación de asesores, modernización de infraestructura e inversión obligatoria en seguridad de TI.
+                            </td>
+                            <td class="py-3.5 px-4 font-semibold whitespace-nowrap">23,500 millones de pesos</td>
+                        </tr>
+                        <tr class="hover:bg-gray-50">
+                            <td class="py-3.5 px-4 font-bold text-gray-900">Costos legales / regulatorios</td>
+                            <td class="py-3.5 px-4">
+                                Equifax pagará al menos 525 millones de dólares y como máximo unos 700 millones de dólares.
+                            </td>
+                            <td class="py-3.5 px-4 font-semibold whitespace-nowrap">13,536 millones de pesos</td>
+                        </tr>
+                        <tr class="hover:bg-gray-50">
+                            <td class="py-3.5 px-4 font-bold text-gray-900">Pago de rescate o extorsión</td>
+                            <td class="py-3.5 px-4">
+                                No se reportó un pago de rescate a los atacantes. El incidente consistió principalmente en el acceso no autorizado, extracción de información personal y propiedad intelectual. El DOJ acusó a cuatro integrantes del PLA chino de participar en la intrusión.
+                            </td>
+                            <td class="py-3.5 px-4 font-semibold">NA</td>
+                        </tr>
+                        <tr class="bg-blue-50/70 font-extrabold text-gray-900">
+                            <td class="py-4 px-4 uppercase tracking-wider text-xs">TOTAL ESTIMADO</td>
+                            <td class="py-4 px-4"></td>
+                            <td class="py-4 px-4 text-blue-700 text-base">131 mil millones de pesos</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- 7. LECCIONES APRENDIDAS Y RECOMENDACIONES -->
+        <section id="lecciones" class="content-card p-8 shadow-sm space-y-6">
+            <div class="flex items-center gap-3">
+                <span class="px-3 py-1 bg-amber-50 text-amber-700 text-xs font-extrabold uppercase tracking-wider rounded-lg">Sección 07</span>
+                <h2 class="text-2xl font-extrabold text-gray-900 tracking-tight">Lecciones aprendidas y Recomendaciones</h2>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-6">
+                <div class="p-6 rounded-2xl bg-gray-50 border border-gray-100 space-y-3">
+                    <h3 class="text-sm font-extrabold uppercase tracking-wider text-red-700">Fallas críticas detectadas (técnicas o humanas)</h3>
+                    <ul class="text-sm text-gray-700 space-y-2 list-disc list-inside">
+                        <li>Software desactualizado (falla técnica-humana, pudiendo ser actualización automática o manual).</li>
+                        <li>Falta de comunicación para una facilidad de reporte.</li>
+                        <li>Falta o nulo monitoreo de peticiones de logeos.</li>
+                        <li>La renovación del certificado del inspector interno (debido a la infiltración).</li>
+                        <li>Políticas de seguridad insuficientes para repeler inmediatamente al atacante.</li>
+                        <li>Negligencia del personal.</li>
+                    </ul>
+                </div>
+
+                <div class="p-6 rounded-2xl bg-gray-50 border border-gray-100 space-y-3">
+                    <h3 class="text-sm font-extrabold uppercase tracking-wider text-blue-700">Buenas prácticas y políticas que habrían reducido el daño</h3>
+                    <ul class="text-sm text-gray-700 space-y-2 list-disc list-inside">
+                        <li>Un sistema de seguridad más robusto y verificación constante de actualizaciones de seguridad con aplicaciones o servicios trabajados.</li>
+                        <li>Realizar una reestructuración para independizar los sistemas de base de datos y evitar datos comprometidos.</li>
+                        <li>Descartar las credenciales de administradores o empleados en sistemas de texto plano en los servidores.</li>
+                    </ul>
+                </div>
+
+                <div class="p-6 rounded-2xl bg-gray-50 border border-gray-100 space-y-3">
+                    <h3 class="text-sm font-extrabold uppercase tracking-wider text-purple-700">Recomendaciones aplicables al contexto mexicano o latinoamericano</h3>
+                    <ul class="text-sm text-gray-700 space-y-2 list-disc list-inside">
+                        <li>Gestión de parches y vulnerabilidades como prioridad estratégica, no técnica.</li>
+                        <li>Fortalecer el marco regulatorio de protección de datos.</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- 8. CONCLUSIONES -->
+        <section id="conclusiones" class="content-card p-8 shadow-sm space-y-4">
+            <div class="flex items-center gap-3">
+                <span class="px-3 py-1 bg-indigo-50 text-indigo-700 text-xs font-extrabold uppercase tracking-wider rounded-lg">Sección 08</span>
+                <h2 class="text-2xl font-extrabold text-gray-900 tracking-tight">Conclusiones</h2>
+            </div>
+            <p class="text-gray-600 text-sm leading-relaxed">
+                Este incidente demuestra que las amenazas cibernéticas afectan operativamente y pueden comprometer la sostenibilidad y confianza de la organización. La participación de actores estatales (Ejército Popular de Liberación de China) confirma que los ataques pueden suceder súbitamente o con fines lucrativos.
+            </p>
+            <div class="bg-blue-50/50 border border-blue-100 rounded-2xl p-5 space-y-2">
+                <p class="text-sm font-bold text-gray-900">Por ello, le solicitamos a la alta dirección que pueda enfatizar atención en:</p>
+                <ul class="text-sm text-gray-700 space-y-1.5 list-disc list-inside">
+                    <li>Priorizar la ciberseguridad como un eje estratégico, no solo técnico.</li>
+                    <li>Invertir en monitoreo proactivo y segmentación de accesos, evitando que una vulnerabilidad comprometa múltiples sistemas.</li>
+                    <li>Fortalecer la gobernanza de datos, garantizando que la información crítica esté protegida bajo controles estrictos.</li>
+                    <li>Establecer planes de respuesta y comunicación claros, que permitan actuar con rapidez y transparencia ante incidentes.</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- 9. FUENTES CONSULTADAS -->
+        <section id="fuentes" class="content-card p-8 shadow-sm space-y-4">
+            <div class="flex items-center gap-3">
+                <span class="px-3 py-1 bg-gray-100 text-gray-700 text-xs font-extrabold uppercase tracking-wider rounded-lg">Sección 09</span>
+                <h2 class="text-2xl font-extrabold text-gray-900 tracking-tight">Fuentes consultadas</h2>
+            </div>
+            <ul class="space-y-2.5 text-xs sm:text-sm text-gray-600 leading-relaxed divide-y divide-gray-100">
+                <li class="pt-2 first:pt-0">Alhassan, I., &amp; Adjei, E. (2022). A systematic study of the control failures in the Equifax cybersecurity incident. ResearchGate. <a href="https://www.researchgate.net/publication/358174136" target="_blank" class="text-blue-600 underline break-all">https://www.researchgate.net/publication/358174136</a></li>
+                <li class="pt-2">BBC News. (2019, July 22). Equifax to pay up to $700m in data breach settlement. <a href="https://www.bbc.com/news/technology-49070596" target="_blank" class="text-blue-600 underline break-all">https://www.bbc.com/news/technology-49070596</a></li>
+                <li class="pt-2">Equifax. (2017, Septiembre 7). Equifax cybersecurity incident. Equifax. <a href="https://www.equifaxsecurity2017.com/" target="_blank" class="text-blue-600 underline break-all">https://www.equifaxsecurity2017.com/</a></li>
+                <li class="pt-2">Esposito, J. (8 de septiembre de 2017). Fuga de datos de Equifax: ¿qué pasó y qué se puede hacer? Blog oficial de Kaspersky. <a href="https://latam.kaspersky.com/blog/equifax-breach/11240/" target="_blank" class="text-blue-600 underline break-all">https://latam.kaspersky.com/blog/equifax-breach/11240/</a></li>
+                <li class="pt-2">Federal Bureau of Investigation. (2020, February 10). Chinese hackers charged in Equifax breach. FBI. <a href="https://www.fbi.gov/news/stories/chinese-hackers-charged-in-equifax-breach-021020" target="_blank" class="text-blue-600 underline break-all">https://www.fbi.gov/news/stories/chinese-hackers-charged-in-equifax-breach-021020</a></li>
+                <li class="pt-2">Huntress. (s. f.). Equifax data breach. Threat Library. <a href="https://www.huntress.com/threat-library/data-breach/equifax-data-breach" target="_blank" class="text-blue-600 underline break-all">https://www.huntress.com/threat-library/data-breach/equifax-data-breach</a></li>
+                <li class="pt-2">(House Committee on Oversight and Government Reform). The Equifax Data Breach Report (Diciembre, 2018).</li>
+                <li class="pt-2">Ontiveros, V. (2021, 15 junio). Equifax data breach. The Belfer Center For Science And International Affairs. <a href="https://www.belfercenter.org/publication/equifax-data-breach" target="_blank" class="text-blue-600 underline break-all">https://www.belfercenter.org/publication/equifax-data-breach</a></li>
+                <li class="pt-2">Rothke, B. (2019, 4 febrero). Nueve lecciones aprendidas a partir de la violación de datos de Equifax. <a href="https://www.beyondtrust.com/es/blog/entry/9-infosec-lessons-from-the-equifax-data-breach" target="_blank" class="text-blue-600 underline break-all">https://www.beyondtrust.com/es/blog/entry/9-infosec-lessons-from-the-equifax-data-breach</a></li>
+                <li class="pt-2">U.S. Department of Justice. (2020, February 10). Chinese military personnel charged with computer fraud, economic espionage and wire fraud hacking. Office of Public Affairs. <a href="https://www.justice.gov/archives/opa/pr/chinese-military-personnel-charged-computer-fraud-economic-espionage-and-wire-fraud-hacking" target="_blank" class="text-blue-600 underline break-all">https://www.justice.gov/archives/opa/pr/chinese-military-personnel-charged-computer-fraud-economic-espionage-and-wire-fraud-hacking</a></li>
+                <li class="pt-2">U.S. Government Accountability Office. (2018). Data protection: Actions taken by Equifax and federal agencies in response to the 2017 breach (GAO-18-559). <a href="https://www.gao.gov/assets/700/694347.pdf" target="_blank" class="text-blue-600 underline break-all">https://www.gao.gov/assets/700/694347.pdf</a></li>
+                <li class="pt-2">(Securities and Exchange Commission - SEC). Equifax Inc. Form 8-K (15 de septiembre de 2017).</li>
+            </ul>
+        </section>
+
+    </main>
+
+    <!-- PIE DE PÁGINA -->
+    <footer class="py-10 text-center border-t border-gray-100 bg-white">
+        <p class="text-gray-500 text-xs mb-2 px-4">
+            🔒 Sitio web protegido con <strong class="text-gray-800 font-medium">Certificado de Seguridad (HTTPS)</strong>.
+        </p>
+        <p class="text-gray-400 text-[11px] px-4 tracking-wider uppercase font-medium">
+            © 2026 Fabiola Calvillo Galván. CNO IV - Seguridad Informática.
+        </p>
+    </footer>
+
+    <script>
+        const menuBtn = document.getElementById('menuBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+        if(menuBtn && mobileMenu) {
+            menuBtn.addEventListener('click', () => {
+                mobileMenu.classList.toggle('hidden');
+            });
+        }
+    </script>
+
+</body>
+</html>
